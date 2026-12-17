@@ -58,51 +58,75 @@ if [ -e "$app" ] || [ -L "$app" ] || [ -e "$web" ] || [ -L "$web" ]; then
   fail "Un dossier cible existe déjà. Aucun écrasement."
 fi
 cp -p "$cfg" "$work/original"
-# Recognize only conventional block mappings. Never rewrite a YAML value.
-awk '
-function reject(){bad=1; exit 2}
+# Read just the package path. Other integrations may contain unindented lists.
+LC_ALL=C awk '
+function reject(reason){print "PikoLife : configuration.yaml, ligne " NR " — " reason > "/dev/stderr"; bad=1; exit 2}
 function spaces(s){match(s,/^ */);return RLENGTH}
-function body(s){sub(/ *#.*/,"",s);sub(/ *$/,"",s);return s}
+function pad(n, r){r="";while(n>0){r=r " ";n--} return r}
+function body(s){sub(/[ \t]*#.*/,"",s);sub(/[ \t]+$/,"",s);return s}
+function insert(){
+ if(!h) printf "%shomeassistant:%s\n",prefix,cr
+ if(!p) printf "%spackages:%s\n",pad(indent),cr
+ printf "%spikolife_auto: !include pikolife_auto/package.yaml%s\n",pad(child),cr
+}
 {
  line[NR]=$0
- if (index($0,"\r") || $0~/^ *\t/ || $0~/^(---|\.\.\.)/ || $0~/^ *["\047](homeassistant|packages)["\047] *:/) reject()
- if ($0~/^ *(#|$)/) next
- if ($0~/^[^ ]/){
-   inha=0; inp=0
-   if($0~/^homeassistant *:/){
-      if(h || body($0)!~/^homeassistant *:$/) reject()
-      h=NR; inha=1
-   } else if ($0!~/^[a-zA-Z0-9_ .-]+ *:/) reject()
+ if(NR==1 && sub(/\r$/,""))cr="\r"
+ sub(/\r$/,"")
+ if(NR==1)sub(/^\357\273\277/,"")
+ if($0~/^[ \t]*(#|$)/)next
+ if($0~/^---([ \t]|$)/){if(seen || opened)reject("plusieurs documents YAML");opened=1;next}
+ if(body($0)=="..."){finish=NR;next}
+ if(finish)reject("contenu après la fin du document")
+ if(!seen && $0~/^[ \t]*[\[{]/)reject("configuration en ligne")
+ if($0~/^ *\t/)reject("tabulation en début de ligne")
+ n=spaces($0)
+ if(!seen){base=n;prefix=pad(n);seen=1}
+ if(n<base)reject("indentation de la racine")
+ key=body(substr($0,n+1))
+ sub(/^["\047]homeassistant["\047] *:/,"homeassistant:",key)
+ sub(/^["\047]packages["\047] *:/,"packages:",key)
+ if(n==base){
+   inha=0;inp=0
+   if(key~/^homeassistant *:/){
+     if(h)reject("section homeassistant répétée")
+     if(key!~/^homeassistant *:$/)reject("homeassistant externe ou en ligne")
+     h=NR;inha=1
+   }else if(key~/^<< *:/ || key~/^\? /)reject("fusion de clés à la racine")
    next
  }
- if(inha){
-   n=spaces($0)
-   if(!indent)indent=n
-   if(n<indent)reject()
-   if(n==indent){
-     inp=0
-     if($0~/^ +packages *:/){
-       if(p)reject()
-       p=NR;inp=1; value=body($0);sub(/^ +packages *: */,"",value)
-       if(value!=""){
-         if(value!~/^!include_dir_(merge_)?named +[a-zA-Z0-9_\/-]+$/) reject()
-         split(value,a,/ +/);print a[1],a[2] > target
-       }
+ if(!inha)next
+ if(!indent)indent=n
+ if(n<indent)reject("indentation de homeassistant")
+ if(n==indent){
+   inp=0
+   if(key~/^<< *:/)reject("fusion de clés dans homeassistant")
+   if(key~/^packages *:/){
+     if(p)reject("section packages répétée")
+     p=NR;inp=1;value=key;sub(/^packages *: */,"",value)
+     if(value!=""){
+       if(value!~/^!include_dir_(merge_)?named[ \t]+/)reject("packages externe ou en ligne")
+       split(value,a,/[ \t]+/)
+       sub(/^!include_dir_(merge_)?named[ \t]+/,"",value)
+       sub(/^["\047]/,"",value);sub(/["\047]$/,"",value)
+       sub(/^\.(\/)/,"",value);sub(/^\/(homeassistant|config)\//,"",value)
+       if(value!~/^[a-zA-Z0-9_.\/-]+$/)reject("chemin de packages non reconnu")
+       print a[1],value > target
      }
-   } else if(inp && !child)child=n
- }
+   }
+ }else if(inp && !child)child=n
 }
 END{
  if(bad || !NR)exit 2
- if(!indent)indent=2
+ if(!indent)indent=base+2
  if(!child)child=indent+2
  for(i=1;i<=NR;i++){
+    if(i==finish && !h)insert()
     print line[i]
-    if(i==h && !p)printf "%*spackages:\n",indent,""
-    if((i==h && !p)||(i==p && !value))printf "%*spikolife_auto: !include pikolife_auto/package.yaml\n",child,""
+    if((i==h && !p)||(i==p && !value))insert()
  }
- if(!h)print "\nhomeassistant:\n  packages:\n    pikolife_auto: !include pikolife_auto/package.yaml"
-}' target="$work/dir" "$work/original" > "$work/proposed" || fail "Structure YAML particulière. Utilise la méthode manuelle du guide."
+ if(!h && !finish)insert()
+}' target="$work/dir" "$work/original" > "$work/proposed" || fail "Analyse YAML interrompue. Aucun changement."
 if grep -Eq '^[^#]*(pikolife_auto|pikolife_save|piko-life:|pikolife-v12)' "$cfg"; then fail "PikoLife déjà référencé dans configuration.yaml."; fi
 if [ -s "$work/dir" ]; then
   read -r mode folder < "$work/dir"
