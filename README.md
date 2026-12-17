@@ -2,6 +2,12 @@
 
 # PikoLife · Les douze îles
 
+## [🎮 Jouer à PikoLife en ligne](https://pikolife.atomicporpoise64.chatgpt.site)
+
+Ouvre le lien sur téléphone, tablette ou ordinateur avec WebGL activé. Aucune installation nécessaire. Choisis ton animal ou sélectionne **Importer** pour reprendre une sauvegarde JSON.
+
+La progression reste dans ce navigateur sur cet appareil. Pour changer d’appareil ou passer de Home Assistant au Web, exporte ta partie depuis **Profil**, puis importe le fichier sur l’autre écran. Les deux copies évoluent ensuite séparément. Pense à exporter ta partie avant d’effacer les données du navigateur.
+
 **Un animal en 3D à retrouver chaque jour, dans ton navigateur ou sur ton tableau de bord Home Assistant.**
 
 Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe sa première plante. Au fil des soins, ton animal grandit, reçoit des colis et découvre de nouvelles îles. Au bout de 365 journées de soins, tu peux rester avec lui ou accueillir la génération suivante.
