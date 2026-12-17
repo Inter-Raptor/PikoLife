@@ -2,17 +2,23 @@
 
 # PikoLife · Les douze îles
 
-## [🎮 Jouer à PikoLife en ligne](https://pikolife.atomicporpoise64.chatgpt.site)
+**[🎮 Jouer en ligne](https://pikolife.atomicporpoise64.chatgpt.site) · [🪟 Télécharger le widget Windows](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip) · [🏠 Installer sur Home Assistant](#home-assistant-os)**
 
-Ouvre le lien sur téléphone, tablette ou ordinateur avec WebGL activé. Aucune installation nécessaire. Choisis ton animal ou sélectionne **Importer** pour reprendre une sauvegarde JSON.
-
-La progression reste dans ce navigateur sur cet appareil. Pour changer d’appareil ou passer de Home Assistant au Web, exporte ta partie depuis **Profil**, puis importe le fichier sur l’autre écran. Les deux copies évoluent ensuite séparément. Pense à exporter ta partie avant d’effacer les données du navigateur.
-
-**Un animal en 3D à retrouver chaque jour, dans ton navigateur ou sur ton tableau de bord Home Assistant.**
+**Un animal en 3D à retrouver chaque jour sur le Web, sur le Bureau Windows ou dans Home Assistant.**
 
 Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe sa première plante. Au fil des soins, ton animal grandit, reçoit des colis et découvre de nouvelles îles. Au bout de 365 journées de soins, tu peux rester avec lui ou accueillir la génération suivante.
 
 [Installation](docs/installation.md) · [Guide du jeu](docs/jeu.md) · [Home Assistant et télécommande](docs/domotique.md) · [Documentation technique](docs/technique.md)
+
+## Jouer sur le Web ou sur Windows
+
+**[Jouer dans le navigateur](https://pikolife.atomicporpoise64.chatgpt.site)** sur ordinateur, tablette ou téléphone. Aucune installation nécessaire. Si WebGL ne démarre pas, le jeu utilise automatiquement un rendu logiciel.
+
+**[Télécharger le widget Windows V12](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip)** pour Windows 10 et 11 x64. Choisis **Extraire tout**, ouvre **Widget** puis double-clique sur **Installer.cmd**. Internet est nécessaire à l’installation. Le raccourci **PikoLife Widget** permet ensuite de jouer hors ligne.
+
+Déplace la fenêtre par son titre, règle sa taille avec **− / +** et clique sur le losange pour la garder au premier plan. Le trait la masque près de l’horloge. [Installation, démarrage automatique et retrait](docs/installation.md#widget-windows) · [Code du widget](windows/)
+
+**Ta partie reste sur le support utilisé.** Pour passer du Web à Windows ou à Home Assistant, choisis **Menu → Profil → Exporter**, puis **Importer** sur l’écran d’adoption. Les copies évoluent séparément. Exporte avant d’effacer les données du navigateur ou de désinstaller le widget.
 
 ## Home Assistant OS
 
@@ -122,7 +128,7 @@ Pour une installation manuelle, suis [la procédure de retrait manuel](docs/domo
 ## Jouer en deux minutes
 
 1. [Télécharge PikoLife en ZIP](https://github.com/Inter-Raptor/PikoLife/archive/refs/heads/main.zip) puis extrais l’archive.
-2. Ouvre **piko.html** dans un navigateur avec WebGL. Sous Windows, **Piko-Windows.cmd** ouvre aussi le jeu dans une fenêtre indépendante.
+2. Ouvre **piko.html** dans un navigateur récent. Sous Windows, **Piko-Windows.cmd** ouvre aussi le jeu dans une fenêtre indépendante.
 3. Choisis ton animal avec le jaune et le bleu. Appuie sur le vert pour le nommer, puis valide avec **OK**.
 
 Le fichier du jeu contient la 3D, les animations, les sons et les menus. Le jeu local fonctionne hors ligne. Garde le même navigateur et le même emplacement. Avant de déplacer le jeu, utilise **Menu → Profil → Exporter**.
@@ -152,7 +158,9 @@ Le matin, le bouton rouge sert le repas et donne à boire. Si la faim ou la soif
 | Support | Point de départ | Sauvegarde |
 |---|---|---|
 | Navigateur, PC ou tablette | [piko.html](piko.html) après téléchargement | Navigateur et origine du jeu |
-| Fenêtre Windows | [Piko-Windows.cmd](Piko-Windows.cmd) à côté du jeu | Profil du navigateur utilisé |
+| Web | [Jouer en ligne](https://pikolife.atomicporpoise64.chatgpt.site) | Navigateur et appareil utilisés |
+| Widget Windows | [Installer le widget](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip) | Profil local du widget |
+| Lanceur Edge | [Piko-Windows.cmd](Piko-Windows.cmd) à côté du jeu | Profil du navigateur utilisé |
 | Carte Home Assistant | [Guide pas à pas](docs/domotique.md) | Entrée Texte partagée |
 | Télécommande à cinq boutons | [Exemple MQTT](telecommande-mqtt.yaml) | Pilote la carte réceptrice |
 

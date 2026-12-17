@@ -2,9 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5eb;color:#153f42;font:16px/1.53 system-ui,sans-serif}main,nav{max-width:1070px;margin:auto;padding:18px}nav,section,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav strong{margin-right:auto;letter-spacing:1px}nav{padding-block:12px}a{color:#146859;font-weight:650}button,a.cta,input,select{font:inherit;border:1px solid #b2c8bc;color:inherit;background:white;border-radius:12px;padding:9px 14px;cursor:pointer;max-width:100%}button.active,a.cta{background:#136758;color:white;text-decoration:none}button:hover{border-color:#136758}.hero{background:#133d3e;color:#fff9de;border-radius:26px;padding:24px 32px;display:grid;grid-template-columns:1fr 44%;align-items:center;gap:16px}.hero img{width:100%;border-radius:20px}.hero h1{font-size:clamp(54px,8vw,95px);margin:8px 0;letter-spacing:-.06em;line-height:1;color:#ffda78}.hero p{font-size:19px;max-width:480px}.hero b,small{font-size:13px;font-weight:800;letter-spacing:1.2px}.hero .cta{display:inline-block;background:#ffda78;color:#143d3d;border:0;font-weight:750}h2{font-size:27px;margin:22px 0 8px;line-height:1.2}p{margin:8px 0 14px}.trio,#collection{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.trio article,#collection article{background:#fff;text-align:center;border-radius:18px;padding:10px;display:grid;place-items:center;align-content:center}.trio article{background:#dcefe1}.trio img{max-width:200px;width:100%}.trio b{font-size:19px}.line input[type=range]{padding:0;flex:1;accent-color:#147461}.line output{font-weight:bold}#collection{grid-template-columns:repeat(auto-fit,minmax(min(158px,45%),1fr))}#collection img{max-width:100%;border-radius:10px}#collection article{min-height:180px;padding:12px}#collection small{letter-spacing:0;color:#116957}#collection span{font-size:61px}#collection b{margin:6px 0;line-height:1.2}details{margin-top:14px;background:white;padding:13px 15px;border-radius:14px;overflow:auto}summary{cursor:pointer;font-weight:750;font-size:18px}details img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px;vertical-align:top;border-bottom:1px solid #cfe1dd}th{background:#174949;color:white}tr:nth-child(even){background:#f4f8f2}code{overflow-wrap:anywhere}pre{overflow:auto;background:#143d3d;color:white;padding:16px}footer{margin-top:26px;font-size:14px}section{margin-top:18px}#manual{overflow-wrap:anywhere}#manual h1{font-size:24px}figure{margin:12px 0}figcaption{font-size:14px}#preview{max-width:100%}button{font-weight:650}
 @media(max-width:680px){nav,main{padding:10px}.hero{grid-template-columns:1fr;padding:20px}.hero img{max-width:340px;margin:auto}.hero p{font-size:16px}.trio article{padding:5px}.trio b{font-size:14px}.trio{font-size:12px;gap:5px}input,select,button{padding:8px;font-size:14px}td,th{font-size:13px;padding:6px}#collection b{font-size:15px}details{padding:10px}nav{font-size:13px}}
+.hero .choices{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}.hero .desktop{background:#e5fff2}.hero .more{color:#c8f6df;font-size:15px;display:inline-block;margin:8px 0}.choices .cta:hover{box-shadow:0 0 0 3px #ffffff80}
 </style>
 <nav><strong>INTER-RAPTOR &nbsp; / &nbsp; V12</strong><a href="#evolution">Évolution</a><a href="#gal">Galerie</a><a href="#manual">Guides</a></nav>
-<main><div class=hero><div><b>LES DOUZE ÎLES</b><h1>PikoLife</h1><p>Un bébé à adopter, un jardin à faire pousser et une île à retrouver chaque jour. Prends soin de ton animal en cinq boutons.</p><a class=cta href="piko.html">Ouvrir le jeu</a></div><img src="images/accueil.png" alt="Accueil de PikoLife"></div>
+<main><div class=hero><div><b>LES DOUZE ÎLES</b><h1>PikoLife</h1><p>Un bébé à adopter, un jardin à faire pousser et une île à retrouver chaque jour. Prends soin de ton animal en cinq boutons.</p><div class="choices"><a class="cta" href="https://pikolife.atomicporpoise64.chatgpt.site">Jouer en ligne</a><a class="cta desktop" href="https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip">Widget Windows · ZIP</a></div><a class="more" href="#g-installation">Installer et transférer ma partie</a></div><img src="images/accueil.png" alt="Accueil de PikoLife"></div>
 <h2 id=evolution>Regarde-les grandir</h2><p>Fais glisser le curseur pour comparer le même âge chez les trois animaux. Chaque semaine correspond à sept journées de soins validées.</p>
 <div class=line><button id=prev aria-label="Semaine précédente">−</button><input id=age type=range min=0 max=52 value=0 aria-label="Semaine"><button id=more aria-label="Semaine suivante">+</button><output id=stamp></output></div><div class=trio></div>
 <details id=gal><summary>Révéler la galerie des 152 éléments</summary><p>Six choix sont disponibles à l’adoption, puis 146 colis arrivent en 124 journées. Recherche un objet ou choisis une catégorie.</p>
@@ -174,10 +175,58 @@
 </tbody>
 </table>
 </details><details id="g-installation"><summary>Installation et sauvegardes</summary><h1 id="installer-et-conserver-sa-partie">Installer et conserver sa partie</h1>
+<h2 id="jouer-sur-le-web">Jouer sur le Web</h2>
+<p><a href="https://pikolife.atomicporpoise64.chatgpt.site">Ouvrir PikoLife en ligne</a> sur ordinateur, téléphone ou tablette. Choisis un animal ou clique sur <strong>Importer</strong> pour reprendre un fichier JSON. La partie reste dans ce navigateur sur cet appareil. Si WebGL est indisponible au démarrage, le jeu passe au rendu logiciel. Les animations peuvent alors être moins fluides.</p>
+<h2 id="widget-windows">Widget Windows</h2>
+<p><a href="https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip">Télécharger le widget Windows V12 · ZIP</a></p>
+<ol type="1">
+<li>Sur Windows 10 ou 11 x64, fais un clic droit sur le ZIP puis choisis <strong>Extraire tout</strong>.</li>
+<li>Ouvre le dossier <strong>Widget</strong> et double-clique sur <strong>Installer.cmd</strong>. Garde tous les fichiers ensemble. Internet est nécessaire pendant cette étape.</li>
+<li>Lance ensuite <strong>PikoLife Widget</strong> depuis le Bureau. Le jeu fonctionne hors connexion. Pour reprendre une partie, sélectionne <strong>Importer</strong> sur l’écran d’adoption.</li>
+</ol>
+<p>Le programme d’installation non signé télécharge les composants Microsoft WebView2 depuis NuGet et compile le fichier <strong>Widget.cs</strong> avec .NET Framework 4.8. Il crée <code>%LOCALAPPDATA%\PikoLifeWidget\PikoLife.exe</code> et un raccourci. Si le moteur manque, installe <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime Evergreen x64</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Glisser le titre PikoLife</td>
+<td>Déplacer le widget</td>
+</tr>
+<tr class="even">
+<td>− et +</td>
+<td>Réduire ou agrandir le jeu</td>
+</tr>
+<tr class="odd">
+<td>◇ ou ◆</td>
+<td>Activer ou désactiver le premier plan. Le losange est doré quand il est actif.</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Masquer près de l’horloge. Clique sur l’icône pour revenir.</td>
+</tr>
+<tr class="odd">
+<td>Clic droit sur le titre ou l’icône</td>
+<td>Recentrer la fenêtre ou quitter</td>
+</tr>
+<tr class="even">
+<td>×</td>
+<td>Fermer en mémorisant la taille et la position</td>
+</tr>
+</tbody>
+</table>
+<p>Le widget est une fenêtre flottante. Dans <strong>Profil</strong>, choisis le format carré, paysage ou portrait. Le mode automatique du widget utilise le carré.</p>
+<p><strong>Démarrage avec Windows.</strong> Fais <strong>Windows + R</strong>, saisis <code>shell:startup</code> puis copie le raccourci du Bureau dans ce dossier. Retire cette copie pour désactiver le démarrage automatique.</p>
+<p><strong>Sauvegarde.</strong> Le widget, le navigateur et Home Assistant conservent des parties indépendantes. Pour changer de support, utilise <strong>Menu → Profil → Exporter</strong>, vérifie le fichier JSON et importe-le sur le support de destination. Les modifications suivantes restent propres à chaque copie.</p>
+<p><strong>Mise à jour et désinstallation.</strong> Exporte ta partie puis quitte le widget avec la croix. Pour une mise à jour, relance le nouvel installateur. Pour désinstaller, retire les raccourcis et ouvre <code>%LOCALAPPDATA%</code> avec <strong>Windows + R</strong>. Supprimer le dossier <code>PikoLifeWidget</code> efface aussi la sauvegarde locale. Conserve le sous-dossier <code>Profil</code> si tu souhaites la garder. Laisse le moteur partagé WebView2 installé.</p>
 <h2 id="fichier-autonome">Fichier autonome</h2>
-<p>Télécharge et extrais le dépôt. Ouvre <strong>piko.html</strong> dans Chrome, Edge ou un autre navigateur compatible WebGL. Un aperçu de pièce jointe peut bloquer JavaScript. Dans ce cas, enregistre le fichier puis ouvre-le dans le navigateur. Aucun paquet à compiler. Le son commence après une interaction et se coupe dans <strong>Profil → Sons</strong>.</p>
+<p>Télécharge et extrais le dépôt. Ouvre <a href="piko.html">piko.html</a> dans Chrome, Edge ou un autre navigateur récent. Un aperçu de pièce jointe peut bloquer JavaScript. Dans ce cas, enregistre le fichier puis ouvre-le dans le navigateur. Aucun paquet à compiler. Le son commence après une interaction et se coupe dans <strong>Profil → Sons</strong>.</p>
 <p><strong>index.html</strong> sert de présentation. <strong>Piko-Calendrier-v12.html</strong> est un guide séparé. Aucun des deux ne lit la progression du joueur.</p>
-<h2 id="fenêtre-windows">Fenêtre Windows</h2>
+<h2 id="fenêtre-windows">Lanceur Edge classique</h2>
 <p>Place <a href="Piko-Windows.cmd">le lanceur</a> et <a href="piko.html">le jeu</a> ensemble puis double-clique sur le lanceur. Il cherche Edge, copie le jeu dans <code>%LOCALAPPDATA%\Piko\piko.html</code> et demande une fenêtre de 520 × 560 pixels. Crée un raccourci vers le lanceur si tu veux l’ouvrir depuis le bureau. Sans Edge ou si la copie échoue, il tente d’ouvrir le fichier source dans le navigateur par défaut. Cette fenêtre reste une application Web, sans intégration au panneau Widgets de Windows ni fonction « toujours au-dessus ».</p>
 <h2 id="serveur-web">Serveur Web</h2>
 <p>Dépose le contenu du dépôt sur un hébergement statique conservant les chemins. La page d’accueil est <code>index.html</code> et le jeu s’ouvre sur <code>piko.html</code>. Pour servir seulement le jeu, le fichier autonome suffit. Aucune base de données distante n’est incluse.</p>
@@ -231,7 +280,7 @@
 </tr>
 <tr class="even">
 <td>Le décor apparaît sans animal</td>
-<td>Vérifie WebGL, l’accélération graphique et la console du navigateur.</td>
+<td>Actualise la page. Le jeu en ligne et le widget disposent d’un rendu de secours sans WebGL.</td>
 </tr>
 <tr class="odd">
 <td>Impossible de soigner</td>

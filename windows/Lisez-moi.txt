@@ -1,0 +1,41 @@
+﻿PIKOLIFE  •  WIDGET WINDOWS  •  V12 / essai 1
+
+1. Extrais tout le ZIP. Double-clique sur Installer.cmd.
+2. Le programme télécharge les composants Microsoft WebView2 1.0.2903.40
+   depuis NuGet, puis crée PikoLife.exe avec le compilateur .NET Framework
+   de Windows. Il ajoute le raccourci « PikoLife Widget » sur le Bureau.
+3. Choisis ton animal ou clique sur Importer pour reprendre un fichier JSON
+   exporté depuis Profil sur le Web ou dans Home Assistant.
+
+Windows 10 ou 11 x64 avec .NET Framework 4.8 et Microsoft Edge WebView2
+Runtime. Installation par utilisateur, sans privilèges administrateur.
+Si le moteur manque, installe Evergreen Runtime x64 depuis Microsoft
+https://developer.microsoft.com/microsoft-edge/webview2/
+Le widget est une fenêtre flottante. Il ne modifie pas le fond d’écran.
+Après l’installation, le jeu fonctionne hors connexion.
+
+COMMANDES
+• Déplace la fenêtre en faisant glisser le titre PikoLife.
+• − et + changent la taille. Le losange doré garde la fenêtre au premier plan.
+• Le trait masque le jeu. Clique sur son icône près de l’horloge pour revenir.
+• Clic droit sur le titre ou l’icône pour recentrer ou quitter.
+• La croix ferme le jeu. La position et la taille sont mémorisées.
+• Format à l’adoption ou dans Profil permet de changer les proportions.
+  Dans ce widget, le mode automatique revient au carré.
+• Pour lancer le jeu avec Windows, copie le raccourci du Bureau dans
+  le dossier accessible avec Windows + R puis shell:startup.
+  Retire cette copie pour désactiver le lancement automatique.
+
+SAUVEGARDE ET RETRAIT
+La partie est propre à ce compte Windows et à ce widget. Elle ne se
+synchronise pas avec le Web ou Home Assistant. Exporte régulièrement
+ta partie dans Profil. Vérifie que le fichier JSON est bien téléchargé.
+Pour mettre à jour, quitte le jeu avant de relancer Installer.cmd.
+Pour retirer le widget, exporte ta partie, quitte le jeu et supprime ses
+raccourcis. Ouvre %LOCALAPPDATA% avec Windows + R. Supprimer le dossier
+PikoLifeWidget efface aussi la partie locale. Conserve le sous-dossier
+Profil si tu veux retrouver ta partie lors d’une réinstallation.
+Ne désinstalle pas le moteur WebView2 partagé avec les autres applications.
+
+Version de test non signée. Le code source du widget est fourni dans Widget.cs.
+Aucun test natif Windows n’a été réalisé sur cette version.

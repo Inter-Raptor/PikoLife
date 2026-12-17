@@ -1,8 +1,19 @@
 PIKOLIFE V12 • LES DOUZE ÎLES
 
-Un seul jeu, trois façons de l’ouvrir
+Jouer en ligne
+https://pikolife.atomicporpoise64.chatgpt.site
+
+Widget Windows 10 et 11 x64
+https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip
+Extrais tout le ZIP et lance Widget\Installer.cmd avec Internet.
+Après installation, ouvre PikoLife Widget sur le Bureau. Le jeu fonctionne hors ligne.
+Consulte docs/installation.md pour le retrait et la gestion du démarrage.
+Le Web, le widget et Home Assistant ont des sauvegardes distinctes.
+Utilise Profil → Exporter puis Importer pour passer de l’un à l’autre.
+
+Fichier local
 Extrais d’abord le ZIP. Pour jouer hors ligne, ouvre piko.html dans
-un navigateur compatible WebGL. Sur un site web, dépose le même fichier
+un navigateur récent. Sur un site web, dépose le même fichier
 sur ton hébergement et ouvre son adresse. Aucune dépendance externe.
 
 Sous Windows, Piko-Windows.cmd copie le jeu dans %LOCALAPPDATA%\Piko

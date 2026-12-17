@@ -2,13 +2,44 @@
 
 # Installer et conserver sa partie
 
+## Jouer sur le Web
+
+[Ouvrir PikoLife en ligne](https://pikolife.atomicporpoise64.chatgpt.site) sur ordinateur, téléphone ou tablette. Choisis un animal ou clique sur **Importer** pour reprendre un fichier JSON. La partie reste dans ce navigateur sur cet appareil. Si WebGL est indisponible au démarrage, le jeu passe au rendu logiciel. Les animations peuvent alors être moins fluides.
+
+## Widget Windows
+
+[Télécharger le widget Windows V12 · ZIP](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip)
+
+1. Sur Windows 10 ou 11 x64, fais un clic droit sur le ZIP puis choisis **Extraire tout**.
+2. Ouvre le dossier **Widget** et double-clique sur **Installer.cmd**. Garde tous les fichiers ensemble. Internet est nécessaire pendant cette étape.
+3. Lance ensuite **PikoLife Widget** depuis le Bureau. Le jeu fonctionne hors connexion. Pour reprendre une partie, sélectionne **Importer** sur l’écran d’adoption.
+
+Le programme d’installation non signé télécharge les composants Microsoft WebView2 depuis NuGet et compile le fichier **Widget.cs** avec .NET Framework 4.8. Il crée `%LOCALAPPDATA%\PikoLifeWidget\PikoLife.exe` et un raccourci. Si le moteur manque, installe [WebView2 Runtime Evergreen x64](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+| Commande | Effet |
+|---|---|
+| Glisser le titre PikoLife | Déplacer le widget |
+| − et + | Réduire ou agrandir le jeu |
+| ◇ ou ◆ | Activer ou désactiver le premier plan. Le losange est doré quand il est actif. |
+| — | Masquer près de l’horloge. Clique sur l’icône pour revenir. |
+| Clic droit sur le titre ou l’icône | Recentrer la fenêtre ou quitter |
+| × | Fermer en mémorisant la taille et la position |
+
+Le widget est une fenêtre flottante. Dans **Profil**, choisis le format carré, paysage ou portrait. Le mode automatique du widget utilise le carré.
+
+**Démarrage avec Windows.** Fais **Windows + R**, saisis `shell:startup` puis copie le raccourci du Bureau dans ce dossier. Retire cette copie pour désactiver le démarrage automatique.
+
+**Sauvegarde.** Le widget, le navigateur et Home Assistant conservent des parties indépendantes. Pour changer de support, utilise **Menu → Profil → Exporter**, vérifie le fichier JSON et importe-le sur le support de destination. Les modifications suivantes restent propres à chaque copie.
+
+**Mise à jour et désinstallation.** Exporte ta partie puis quitte le widget avec la croix. Pour une mise à jour, relance le nouvel installateur. Pour désinstaller, retire les raccourcis et ouvre `%LOCALAPPDATA%` avec **Windows + R**. Supprimer le dossier `PikoLifeWidget` efface aussi la sauvegarde locale. Conserve le sous-dossier `Profil` si tu souhaites la garder. Laisse le moteur partagé WebView2 installé.
+
 ## Fichier autonome
 
-Télécharge et extrais le dépôt. Ouvre **piko.html** dans Chrome, Edge ou un autre navigateur compatible WebGL. Un aperçu de pièce jointe peut bloquer JavaScript. Dans ce cas, enregistre le fichier puis ouvre-le dans le navigateur. Aucun paquet à compiler. Le son commence après une interaction et se coupe dans **Profil → Sons**.
+Télécharge et extrais le dépôt. Ouvre **piko.html** dans Chrome, Edge ou un autre navigateur récent. Un aperçu de pièce jointe peut bloquer JavaScript. Dans ce cas, enregistre le fichier puis ouvre-le dans le navigateur. Aucun paquet à compiler. Le son commence après une interaction et se coupe dans **Profil → Sons**.
 
 **index.html** sert de présentation. **Piko-Calendrier-v12.html** est un guide séparé. Aucun des deux ne lit la progression du joueur.
 
-## Fenêtre Windows
+## Lanceur Edge classique
 
 Place [le lanceur](../Piko-Windows.cmd) et [le jeu](../piko.html) ensemble puis double-clique sur le lanceur. Il cherche Edge, copie le jeu dans `%LOCALAPPDATA%\Piko\piko.html` et demande une fenêtre de 520 × 560 pixels. Crée un raccourci vers le lanceur si tu veux l’ouvrir depuis le bureau. Sans Edge ou si la copie échoue, il tente d’ouvrir le fichier source dans le navigateur par défaut. Cette fenêtre reste une application Web, sans intégration au panneau Widgets de Windows ni fonction « toujours au-dessus ».
 
@@ -39,7 +70,7 @@ La sauvegarde locale dépend du navigateur et du profil. En HTTP, les pages d’
 | Symptôme | Vérification |
 |---|---|
 | Du code apparaît | Télécharge le fichier HTML et ouvre-le hors de la page GitHub. |
-| Le décor apparaît sans animal | Vérifie WebGL, l’accélération graphique et la console du navigateur. |
+| Le décor apparaît sans animal | Actualise la page. La version Web et le widget passent au rendu logiciel si WebGL est indisponible au démarrage. |
 | Impossible de soigner | Traite les colis, réveille l’animal si nécessaire et attends 1,35 s entre les actions. |
 | J’ai perdu mes essais | Les essais sont temporaires. Reviens en mode développeur pour les reproduire. |
 | Le stockage est bloqué | Exporte avant de fermer, puis utilise un profil autorisant le stockage local. |

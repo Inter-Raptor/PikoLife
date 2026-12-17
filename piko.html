@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>PikoLife • Les douze îles • V12</title>
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153e40"><meta name="description" content="Adopte un dinosaure, un chaton ou un capybara en 3D. Retrouve-le chaque jour pour explorer les douze îles de PikoLife."><meta property="og:title" content="PikoLife · Les douze îles"><meta property="og:description" content="Joue dans ton navigateur, sans installation. Chaque joueur garde sa propre partie."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='84' font-size='84'%3E🦕%3C/text%3E%3C/svg%3E"><title>PikoLife • Les douze îles • V12</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#153e40;color:#163f3b;font:600 14px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(100%,480px);background:#fffaf0;border-radius:25px;overflow:hidden}header{position:relative;height:330px;background:linear-gradient(#67d8e6,#fff2ba);isolation:isolate}#land,canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-1}canvas{touch-action:none;cursor:grab}h1{font-size:27px;letter-spacing:-1px;margin:0}nav{display:flex;justify-content:space-between;padding:15px 19px;align-items:center;pointer-events:none}small{font-size:11px;letter-spacing:1px}#lvl,#say{background:#fffdf1ed;border-radius:22px;padding:8px 13px;font-size:13px;box-shadow:0 3px #26463119}#say{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}section{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;padding:14px 20px}label{font-size:13px}b{float:right}i{display:block;height:8px;border-radius:5px;background:#eae7dc;margin-top:5px}u{display:block;height:100%;border-radius:5px;transition:width .4s}button{font:inherit;font-size:13px;color:inherit;border:none;border-radius:17px;padding:9px 0;cursor:pointer;background:var(--bg);box-shadow:inset 0 -3px #3d231018}button:active{transform:translateY(2px)}button svg{display:block;margin:auto auto 4px;width:32px;height:32px;stroke:#254441;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}button:disabled{opacity:.6}#spark{position:absolute;top:24%;left:69%;font-size:30px;color:#ff5576;pointer-events:none;text-shadow:0 2px white}#sync{font-size:11px;text-align:center;padding-bottom:8px}#sync:empty{display:none}
 </style>
@@ -969,7 +969,58 @@ function show3(){
 draw();setInterval(draw,1000)
 const T=THREE,S=new T.Scene(),C=new T.OrthographicCamera(-4,4,3.3,-3.3,.1,80)
 let R
-try{R=new T.WebGLRenderer({alpha:true,antialias:true})}catch{$('#sync').textContent='Active WebGL pour afficher Piko en 3D.';throw Error('WebGL')}
+// Orthographic CPU renderer for browsers without WebGL. Use the same animated Three.js meshes.
+function software3D(){
+ const domElement=document.createElement('canvas'),ctx=domElement.getContext('2d')
+ const vp=new T.Matrix4(),mvp=new T.Matrix4(),normal=new T.Matrix3(),v=new T.Vector3(),color=new T.Color()
+ let W,H,img,zbuf,vertices=new Float32Array(4096)
+ function setSize(w,h){
+   const ratio=Math.min(1.5,840/Math.max(1,w))
+   W=domElement.width=Math.max(1,Math.round(w*ratio))
+   H=domElement.height=Math.max(1,Math.round(h*ratio))
+   img=ctx.createImageData(W,H);zbuf=new Float32Array(W*H)
+ }
+ function mesh(o){
+   if(!o.isMesh||!o.material.visible)return
+   const geo=o.geometry,pos=geo.attributes.position,n=geo.attributes.normal,idx=geo.index?.array
+   if(vertices.length<pos.count*4)vertices=new Float32Array(pos.count*4)
+   const a=vertices
+   mvp.multiplyMatrices(vp,o.matrixWorld);normal.getNormalMatrix(o.matrixWorld)
+   for(let i=0,k=0;i<pos.count;i++,k+=4){
+     v.fromBufferAttribute(pos,i).applyMatrix4(mvp)
+     a[k]=(1+v.x)*W*.5-.5;a[k+1]=(1-v.y)*H*.5-.5;a[k+2]=v.z
+     v.fromBufferAttribute(n,i).applyNormalMatrix(normal)
+     const key=Math.max(0,-.49*v.x+.79*v.y+.36*v.z)
+     const rim=Math.max(0,.52*v.x+.52*v.y-.68*v.z)
+     a[k+3]=o.material.isMeshBasicMaterial?1:.63+.13*v.y+.34*key+.31*rim
+   }
+   color.copy(o.material.color).convertLinearToSRGB()
+   const r=color.r*255,g=color.g*255,b=color.b*255,pix=img.data,alpha=o.material.opacity
+   for(let i=0,len=idx?idx.length:pos.count;i<len;i+=3){
+     const u=4*(idx?idx[i]:i),j=4*(idx?idx[i+1]:i+1),k=4*(idx?idx[i+2]:i+2)
+     const x=a[u],y=a[u+1],dx=a[j]-x,dy=a[j+1]-y,ex=a[k]-x,ey=a[k+1]-y,det=dx*ey-dy*ex
+     if(det>=-1e-7)continue
+     const x0=Math.max(0,Math.ceil(Math.min(x,a[j],a[k]))),x1=Math.min(W-1,Math.floor(Math.max(x,a[j],a[k])))
+     const y0=Math.max(0,Math.ceil(Math.min(y,a[j+1],a[k+1]))),y1=Math.min(H-1,Math.floor(Math.max(y,a[j+1],a[k+1])))
+     for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
+       const l=((X-x)*ey-(Y-y)*ex)/det,f=((Y-y)*dx-(X-x)*dy)/det,h=1-l-f
+       if(l<-.00001||f<-.00001||h<-.00001)continue
+       const z=h*a[u+2]+l*a[j+2]+f*a[k+2],p=Y*W+X
+       if(z>=zbuf[p]||z< -1)continue
+       if(o.material.depthWrite)zbuf[p]=z
+       const t=(h*a[u+3]+l*a[j+3]+f*a[k+3])*alpha,q=p*4,s=1-alpha
+       pix[q]=r*t+pix[q]*s;pix[q+1]=g*t+pix[q+1]*s;pix[q+2]=b*t+pix[q+2]*s;pix[q+3]=255*alpha+pix[q+3]*s
+     }
+   }
+ }
+ function render(scene,camera){
+   scene.updateMatrixWorld();camera.updateMatrixWorld()
+   vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+   img.data.fill(0);zbuf.fill(1);scene.traverseVisible(mesh);ctx.putImageData(img,0,0)
+ }
+ return {domElement,setSize,setPixelRatio(){},render,software:true}
+}
+try{R=new T.WebGLRenderer({alpha:true,antialias:true})}catch{R=software3D()}
 let canvas=R.domElement;$('header').append(canvas);R.setPixelRatio(Math.max(1.2,Math.min(1.7,devicePixelRatio)))
 function resize(){let w=$('header').clientWidth,h=Math.round(w*.73);C.right=3.3*w/Math.max(1,h);C.left=-C.right;C.updateProjectionMatrix();R.setSize(w,h,false)}
 new ResizeObserver(resize).observe($('header'));resize()
@@ -1495,7 +1546,7 @@ canvas.onpointercancel=()=>down=null
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible)pauseLife()}).observe(canvas)
 document.addEventListener("visibilitychange",pauseLife)
 function frame(ms){
-requestAnimationFrame(frame);if((screen3!=='home'&&!$('#console').classList.contains('split'))||!$('#parcel').hidden||!visible||ms-last<40)return;last=ms
+requestAnimationFrame(frame);if((screen3!=='home'&&!$('#console').classList.contains('split'))||!$('#parcel').hidden||!visible||ms-last<(R.software?64:40))return;last=ms
 let t=ms/1000,u=(now()-start)/1000,a=u<1.6?act:-1,asleep=data.sleep>now(),play=a===3,eat=a===0,bath=a===2,pet=a===4
 let target=page10==='adopt'?-.29:now()<flip?-2.75:-.56
 if(down===null)yaw+=Math.atan2(sin(target-yaw),cos(target-yaw))*.14
