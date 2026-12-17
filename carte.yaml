@@ -1,0 +1,4 @@
+type: custom:piko-card
+entity: input_text.piko
+# true uniquement sur l’écran qui reçoit les commandes physiques
+telecommande: true

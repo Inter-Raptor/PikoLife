@@ -1,0 +1,148 @@
+PIKOLIFE V12 • LES DOUZE ÎLES
+
+Un seul jeu, trois façons de l’ouvrir
+Extrais d’abord le ZIP. Pour jouer hors ligne, ouvre piko.html dans
+un navigateur compatible WebGL. Sur un site web, dépose le même fichier
+sur ton hébergement et ouvre son adresse. Aucune dépendance externe.
+
+Sous Windows, Piko-Windows.cmd copie le jeu dans %LOCALAPPDATA%\Piko
+et lance une fenêtre Edge indépendante. Tu peux créer un raccourci vers
+le lanceur sur le bureau. Sans Edge, il ouvre le fichier d’origine dans
+le navigateur par défaut. Ce lanceur ne crée pas de widget Windows natif.
+
+Ton animal
+Jaune et bleu font défiler le dinosaure, le chaton et le capybara.
+Vert permet de choisir puis de garder le prénom proposé. Pour le changer,
+touche les lettres ou navigue avec jaune et bleu, noir pour sauter une ligne
+et vert pour saisir. La première lettre remplace le prénom surligné.
+Termine sur OK. Le clavier reste dans la carte.
+Menu → Profil permet de renommer, couper le son et choisir le format.
+Pour recommencer, choisis Réinitialiser puis suis les trois confirmations.
+Le rouge annule. Exporte ta partie avant de recommencer.
+
+Sauvegarde
+Sur le Web, la progression est locale au navigateur et à l’adresse du jeu.
+Garde le même chemin et le même profil. Effacer les données du navigateur
+ou changer d’appareil peut rendre la partie inaccessible.
+Pour transférer une partie, utilise Menu → Profil → Exporter, puis Importer
+sur la destination et confirme avec le vert. Le bouton noir permet aussi
+d’importer dès l’adoption. Le fichier JSON contient ta progression.
+Le transfert utilise le sélecteur de fichiers de l’appareil.
+Dans Home Assistant, la sauvegarde est commune aux cartes qui utilisent
+la même entrée Texte. Il n’y a pas de synchronisation automatique avec
+le fichier Windows ou une autre page Web.
+
+Mode développeur
+Dans Menu → Détails, appuie cinq fois de suite sur le bouton noir ☰.
+Laisse moins de 1,8 seconde entre deux appuis. Le mode TEST débloque tout.
+Noir change le réglage, jaune et bleu modifient sa valeur. Vert ou un
+toucher sur un réglage ouvre l’aperçu en direct. Fais défiler les animaux,
+les semaines 0 à 52, les 20 espèces de plantes et les niveaux 0 à 30.
+Vert garde le réglage pour cet essai. Rouge revient aux réglages.
+Pour tester les colis, sélectionne Recevoir 3 colis.
+Menu → Développeur → Quitter les essais retrouve la partie normale.
+Recharger la page quitte aussi les essais. Aucun essai n’est sauvegardé.
+
+Formats
+Dans le jeu, change le format depuis Profil ou avec rouge à l’adoption.
+Sur le Web, tu peux ajouter ?format=1:1, ?format=2:1, ?format=1:2 ou
+?format=auto à l’adresse. Pour la carte, ajoute dans carte.yaml une ligne
+format: "2:1"
+Les autres valeurs possibles sont "1:1" (par défaut), "1:2" et "auto".
+Le réglage YAML s’applique au chargement. En automatique la carte choisit
+selon sa largeur. Le jeu autonome utilise les proportions de la fenêtre.
+
+Mise à jour des V9 classique, V10 et V11
+Ferme les anciennes cartes. Garde input_text.piko. Fais une copie de
+sa valeur avant la mise à jour. Remplace les deux fichiers dans www et
+actualise l’adresse du module indiquée ci-dessous. Recharge tous les écrans.
+Depuis la V9, choisis l’animal et le prénom. La V10 garde son format de sauvegarde.
+Évite de rouvrir la V9 avec la sauvegarde convertie.
+
+Première installation dans Home Assistant
+1. Place piko-card.js et piko.html dans /config/www/ (www à côté du fichier
+   configuration.yaml). Si tu crées www, redémarre Home Assistant.
+2. Paramètres → Appareils et services → Entrées. Crée une entrée Texte
+   nommée Piko, minimum 0 et maximum 255 caractères. Laisse la valeur vide.
+   Vérifie que son identifiant est input_text.piko. Réserve-la à ce jeu.
+3. Dans Paramètres → Tableaux de bord → menu ⋮ → Ressources, ajoute
+   /local/piko-card.js?v=12 comme module JavaScript. Active le mode avancé
+   du profil si nécessaire. Actualise ton navigateur.
+4. Ajoute une carte manuelle avec le contenu de carte.yaml. Prévois une
+   colonne entière. Choisis telecommande: false sur les écrans secondaires.
+   La carte fonctionne au toucher sans les entrées Bouton.
+5. Le jeu enregistre les soins, achats et sélections dans l’entrée Texte.
+   Évite les actions simultanées depuis deux écrans. La dernière sauvegarde
+   remplace la précédente. Les menus et l’angle restent locaux.
+
+Cinq boutons
+À l’accueil, rouge nourrit et hydrate, jaune endort ou réveille, vert lave et arrose,
+bleu lance le jeu, noir ouvre le menu. Un toucher sur Piko donne un câlin.
+Dans les menus, rouge revient en arrière, jaune recule, vert applique le
+choix, bleu avance et noir saute une ligne vers le bas. Les touches R J V B M
+ou 1 2 3 4 5 reproduisent ces commandes. Les cases sont aussi tactiles.
+Seuls les choix débloqués sont visibles. La coche indique le choix actuel.
+La case ⊘ en tête de liste retire la sélection. Après la seizième case,
+le déplacement ouvre la page suivante. Le défilement revient ensuite au début.
+Dans Boutique, chaque accessoire découvert est directement utilisable.
+Aucun paiement ni confirmation. Une pièce par catégorie, compatible avec
+les autres emplacements. Le dos se montre brièvement après la sélection.
+
+Progression
+Deux soins différents valident la journée. Pour le repas, le bain et la
+sieste, la jauge correspondante doit être sous 95 % avant le soin. Jouer
+compte lorsque Piko a assez d’énergie et de nourriture. Le câlin au toucher
+compte également. La journée change à minuit, heure locale.
+Chaque période de sept journées réussies correspond à une évolution, jusqu’à
+52 évolutions après 364 journées. Les absences ne retirent aucun acquis.
+Les changements hebdomadaires concernent la taille, les proportions et les
+couleurs. Les grandes transformations sont plus espacées. Les décorations
+de fête suivent la date réelle de l’écran, même pendant une pause.
+
+Plantes
+Le premier bain de la journée avec une plante non maximale lui donne un
+niveau, même si Piko est déjà propre. Une seule plante peut gagner un niveau
+par jour. Changer d’espèce conserve la progression de chacune. Les 20 espèces
+ont chacune 30 niveaux, soit 600 journées d’arrosage pour les terminer toutes.
+Après le dernier stade de Piko, le jardin continue de progresser.
+
+Télécommande physique facultative
+Crée cinq entrées de type Bouton dans Home Assistant, avec ces identifiants
+  input_button.piko_rouge
+  input_button.piko_jaune
+  input_button.piko_vert
+  input_button.piko_bleu
+  input_button.piko_menu
+Depuis Node-RED, appelle input_button.press sur l’entrée correspondante
+une fois par appui, avec anti-rebond. Teste d’abord en pressant ces entrées
+dans Home Assistant depuis un autre appareil.
+
+Autre possibilité avec MQTT déjà configuré dans Home Assistant
+Crée une automatisation vide, passe dans son éditeur YAML, colle le contenu
+de telecommande-mqtt.yaml et enregistre. Depuis l’ESP ou un nœud MQTT out
+de Node-RED, publie sur piko/commande un mot en texte brut, en minuscules
+  rouge   jaune   vert   bleu   menu
+Un seul mot par message, sans guillemets, sans rétention (retain = false).
+N’active qu’une seule des deux méthodes pour éviter les doubles appuis.
+
+La carte réceptrice doit être chargée dans un onglet au premier plan sur
+l’écran de jeu, avec telecommande: true. Les commandes ne sont pas stockées
+pour plus tard. Une seule carte réceptrice active à la fois. Si tu as la
+même vue sur plusieurs appareils, crée une vue dédiée à l’écran de jeu.
+La télécommande ne commande aucun équipement de la maison.
+
+
+Three.js et sa licence MIT sont inclus dans le jeu.
+
+Fin d’année et relève
+Les 365 journées de soins ne doivent pas forcément se suivre. Après la
+52e évolution au jour 364, la journée 365 déclenche une fête. Rouge permet
+de rester ensemble. Depuis le Profil tu peux ensuite retrouver la fête.
+Vert propose de choisir un bébé. Une confirmation séparée sur bleu valide
+le départ. Pour garder une copie de la partie de l’ancien animal, choisis
+Rester, puis Profil → Exporter avant de passer le relais.
+La nouvelle génération hérite des objets et du jardin. Elle reprend au
+niveau 1 et ne reçoit plus de colis pour les objets déjà disponibles.
+En mode développeur, sélectionne « Voir la fin de l’année » pour essayer.
+Le calendrier complet se consulte hors ligne dans Piko-Calendrier-v12.html.
+Il révèle toutes les surprises. Il n’est pas nécessaire de le copier dans www.

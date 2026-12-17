@@ -1,0 +1,14 @@
+alias: PikoLife - Télécommande MQTT
+description: Un message texte par appui, sans rétention
+triggers:
+  - trigger: mqtt
+    topic: piko/commande
+conditions:
+  - condition: template
+    value_template: "{{ trigger.payload in ['rouge', 'jaune', 'vert', 'bleu', 'menu'] }}"
+actions:
+  - action: input_button.press
+    target:
+      entity_id: "input_button.piko_{{ trigger.payload }}"
+mode: queued
+max: 20

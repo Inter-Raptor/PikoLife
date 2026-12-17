@@ -1,0 +1,153 @@
+﻿Jour;Catégorie;Numéro;Nom;Jeu
+0;Chapeaux;1;Casquette corail;
+0;Lunettes;1;Monture ronde;
+0;Cou;1;Nœud papillon;
+0;Plantes;1;Tournesol;
+0;Lieux;1;Plage du réveil;
+0;Jouets;1;Foot éclair;Réflexes · 1/4
+1;Dos;1;Sac de randonnée;
+2;Chapeaux;2;Haut-de-forme;
+2;Compagnons;1;Mousse la grenouille;
+2;Plantes;2;Azalée;
+4;Lunettes;2;Solaires;
+5;Compagnons;2;Luma le papillon;
+6;Chapeaux;3;Canotier;
+6;Dos;2;Ailes de fée;
+6;Plantes;3;Cactus corail;
+8;Lunettes;3;Masque de plongée;
+8;Cou;2;Écharpe marine;
+10;Dos;3;Réacteur double;
+11;Compagnons;3;Pip le poussin;
+12;Cou;3;Médaillon solaire;
+13;Chapeaux;4;Bonnet polaire;
+13;Plantes;4;Agave lilas;
+15;Lunettes;4;Monture dorée;
+16;Jouets;2;Tambour mémoire;Mémoire · 1/4
+17;Dos;4;Carapace;
+19;Cou;4;Collier de perles;
+19;Compagnons;4;Bulle la tortue;
+20;Jouets;3;Dans le mille;Précision · 1/4
+21;Plantes;5;Prunier;
+22;Chapeaux;5;Couronne royale;
+24;Lunettes;5;Monocle;
+26;Dos;5;Carquois;
+27;Jouets;4;Boomerang;Attrape · 1/4
+28;Cou;5;Cravate;
+30;Compagnons;5;Miel l’abeille;
+30;Lieux;2;Bois des lucioles;
+32;Chapeaux;6;Chapeau de mage;
+32;Plantes;6;Gerbera;
+34;Lunettes;6;Lunettes 3D;
+36;Dos;6;Ailes d’ange;
+36;Jouets;5;Ours caché;Intrus · 1/4
+38;Cou;6;Clochette;
+43;Compagnons;6;Nova le chat;
+43;Plantes;7;Jasmin;
+44;Chapeaux;7;Casque viking;
+46;Lunettes;7;Visière néon;
+46;Jouets;6;Basket éclair;Réflexes · 2/4
+48;Dos;7;Bouteilles de plongée;
+50;Cou;7;Couronne de fleurs;
+57;Chapeaux;8;Sombrero;
+57;Plantes;8;Cactus givré;
+58;Jouets;7;Piano mémoire;Mémoire · 2/4
+59;Lunettes;8;Étoiles roses;
+59;Compagnons;7;Noisette le lapin;
+60;Lieux;3;Grotte de jade;
+61;Dos;8;Cartable;
+63;Cou;8;Grosse chaîne;
+71;Plantes;9;Aloé rubis;
+71;Jouets;8;Tir à l’arc;Précision · 2/4
+73;Chapeaux;9;Béret;
+75;Lunettes;9;Lunettes carrées;
+76;Compagnons;8;Pico le hérisson;
+77;Dos;9;Planche de surf;
+79;Cou;9;Écharpe de Noël;
+87;Plantes;10;Cerisier;
+87;Jouets;9;Disque volant;Attrape · 2/4
+89;Chapeaux;10;Diadème;
+90;Lieux;4;Lagune rose;
+91;Lunettes;10;Cache-œil;
+93;Dos;10;Bouclier;
+95;Cou;10;Pendentif lune;
+96;Compagnons;9;Rose la pieuvre;
+103;Jouets;10;Poupée cachée;Intrus · 2/4
+105;Plantes;11;Souci;
+107;Chapeaux;11;Casque spatial;
+109;Lunettes;11;Pilote rétro;
+111;Dos;11;Coffre au trésor;
+113;Cou;11;Cristal de glace;
+116;Compagnons;10;Goutte le poisson;
+120;Lieux;5;Dunes de miel;
+121;Jouets;11;Volley éclair;Réflexes · 3/4
+123;Plantes;12;Hibiscus;
+126;Chapeaux;12;Toque de chef;
+128;Lunettes;12;Monture hexagonale;
+130;Dos;12;Pousse géante;
+132;Cou;12;Tour de cou à pics;
+137;Compagnons;11;Flamme le renard;
+140;Jouets;12;Guitare mémoire;Mémoire · 3/4
+144;Plantes;13;Cactus soleil;
+147;Chapeaux;13;Cornes de diable;
+149;Lunettes;13;Cœurs rouges;
+150;Lieux;6;Canyon rouge;
+151;Dos;13;Ailes de chauve-souris;
+153;Cou;13;Nœud à rubans;
+159;Compagnons;12;Plume la chouette;
+161;Jouets;13;Bowling;Précision · 3/4
+165;Plantes;14;Échevéria;
+169;Chapeaux;14;Oreilles de lapin;
+171;Lunettes;14;Loupe de savant;
+173;Dos;14;Drapeau;
+175;Cou;14;Collier de feuilles;
+180;Lieux;7;Prairie des brumes;
+182;Compagnons;13;Kiwi la chenille;
+183;Jouets;14;Cerf-volant;Attrape · 3/4
+187;Plantes;15;Pommier;
+192;Chapeaux;15;Chapeau de fête;
+194;Lunettes;15;Monocle numérique;
+196;Dos;15;Rouleau de voyage;
+198;Cou;15;Petit foulard;
+206;Compagnons;14;Éclair la souris;
+206;Jouets;15;Robot caché;Intrus · 3/4
+210;Lieux;8;Forêt de cristal;
+211;Plantes;16;Zinnia;
+216;Chapeaux;16;Casque de chantier;
+218;Lunettes;16;Masque de héros;
+220;Dos;16;Fusée;
+222;Cou;16;Rosace de champion;
+230;Jouets;16;Rugby éclair;Réflexes · 4/4
+231;Compagnons;15;Perle le panda;
+236;Plantes;17;Camomille;
+240;Lieux;9;Pics de givre;
+242;Chapeaux;17;Auréole;
+244;Lunettes;17;Fleurs pastel;
+246;Dos;17;Aileron de requin;
+248;Cou;17;Pendentif cœur;
+256;Compagnons;16;Rubis la coccinelle;
+256;Jouets;17;Trompette mémoire;Mémoire · 4/4
+262;Plantes;18;Cactus royal;
+268;Chapeaux;18;Antenne martienne;
+270;Lunettes;18;Visière de ski;
+270;Lieux;10;Volcan dormant;
+272;Dos;18;Guitare;
+274;Cou;18;Casque audio;
+282;Compagnons;17;Biscotte le chien;
+282;Jouets;18;Décollage;Précision · 4/4
+290;Plantes;19;Agave lagon;
+296;Chapeaux;19;Fez;
+298;Lunettes;19;Lunettes de nuit;
+300;Dos;19;Cadeau;
+300;Lieux;11;Jardin céleste;
+302;Cou;19;Dent fossile;
+308;Compagnons;18;Igloo le pingouin;
+310;Jouets;19;Soucoupe volante;Attrape · 4/4
+318;Plantes;20;Oranger;
+326;Chapeaux;20;Chapeau champignon;
+328;Lunettes;20;Monture papillon;
+330;Dos;20;Arche arc-en-ciel;
+330;Lieux;12;Vallée des étoiles;
+332;Cou;20;Pendentif étoile;
+335;Compagnons;19;Brume la méduse;
+340;Jouets;20;Puzzle mystère;Intrus · 4/4
+364;Compagnons;20;Cosmo le dragon;
