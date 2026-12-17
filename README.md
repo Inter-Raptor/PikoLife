@@ -8,6 +8,10 @@ Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe
 
 [Installation](docs/installation.md) · [Guide du jeu](docs/jeu.md) · [Home Assistant et télécommande](docs/domotique.md) · [Documentation technique](docs/technique.md)
 
+## Home Assistant OS
+
+[Installer PikoLife en une commande](ha/README.md) depuis Terminal & SSH. Le script ajoute un tableau de bord dédié avec une seule carte, crée la sauvegarde et propose un redémarrage après vérification. La [méthode manuelle](docs/domotique.md) reste disponible.
+
 ## Jouer en deux minutes
 
 1. [Télécharge PikoLife en ZIP](https://github.com/Inter-Raptor/PikoLife/archive/refs/heads/main.zip) puis extrais l’archive.
