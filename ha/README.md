@@ -2,6 +2,8 @@
 
 # Une commande pour Home Assistant OS
 
+[Ajouter une carte après installation par commande](../README.md#tableau-de-bord-personnel) · [Retirer PikoLife](../README.md#retirer-pikolife)
+
 Le script crée **PikoLife** dans la barre latérale, avec une seule vue de type panneau et une carte carrée. La carte est centrée horizontalement et limitée par la hauteur disponible. Cette méthode utilise le terminal de Home Assistant OS, sans HACS, sans mot de passe à transmettre et sans ouvrir de port SSH.
 
 ## Installation
@@ -30,4 +32,4 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLif
 
 Le contrôle de configuration ne garantit pas le rendu du navigateur. Vérifie que la carte charge, adopte un animal, puis rouvre la vue pour contrôler la sauvegarde. En cas de problème, vérifie les journaux de Home Assistant et les noms des fichiers, puis recharge le navigateur sans cache.
 
-Pour retirer le tableau de bord, exporte d’abord ta partie. Supprime uniquement la référence `pikolife_auto: !include pikolife_auto/package.yaml` si elle a été ajoutée, ainsi que les clés parentes créées par l’installateur si elles sont désormais vides. Si le package est dans un dossier inclus, déplace uniquement son fichier hors de ce dossier. Vérifie avec `ha core check`, puis redémarre Core. Tu peux ensuite retirer les dossiers dédiés `pikolife_auto` et `www/pikolife-v12`. Ne restaure pas l’ancienne configuration complète si des modifications ont eu lieu depuis.
+Pour garder la partie, distingue bien le [retrait d’une carte, le masquage du raccourci et la désinstallation complète](../README.md#retirer-pikolife).

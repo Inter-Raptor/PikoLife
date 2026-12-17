@@ -2,6 +2,8 @@
 
 # Installer PikoLife dans Home Assistant
 
+[Ajouter une carte après installation par commande](../README.md#tableau-de-bord-personnel) · [Retirer PikoLife](../README.md#retirer-pikolife)
+
 La carte charge le jeu dans une fenêtre intégrée. Elle utilise une entrée Texte pour partager une partie entre les écrans. La télécommande reste facultative.
 
 ## 1. Installer les deux fichiers
@@ -51,3 +53,11 @@ Les commandes s’appliquent en direct. Elles ne sont pas rejouées à l’ouver
 ## Mise à jour et diagnostic
 
 Conserve une exportation de la partie. Remplace les deux fichiers, mets à jour la ressource existante puis recharge toutes les cartes. Évite de charger simultanément deux versions différentes. Si la carte affiche une erreur de droits, vérifie que le compte peut appeler `input_text.set_value`. Si la carte reste blanche, vérifie que le chemin du jeu et celui du module correspondent aux fichiers installés. Un échec de synchronisation peut annuler la dernière action locale.
+
+## Désinstallation manuelle
+
+1. Exporte la partie dans **Profil**, vérifie le fichier JSON et sauvegarde Home Assistant.
+2. Retire les cartes PikoLife des tableaux concernés. Si tu veux uniquement retirer une carte, arrête-toi ici.
+3. Après avoir retiré la dernière carte, supprime la ressource `/local/piko-card.js?v=12` des ressources du tableau de bord, puis les fichiers `/config/www/piko-card.js` et `/config/www/piko.html` s’ils ne servent plus ailleurs.
+4. Pour conserver la progression dans Home Assistant, garde l’entrée Texte `input_text.piko`. Supprime-la uniquement si tu souhaites aussi retirer la sauvegarde active. Retire les boutons et automatisations de télécommande uniquement s’ils sont réservés au jeu.
+5. Actualise le navigateur. Pour reprendre après réinstallation, utilise **Importer** depuis l’écran d’adoption avec ton fichier JSON.
