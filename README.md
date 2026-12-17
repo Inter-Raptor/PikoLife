@@ -8,6 +8,10 @@
 
 Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe sa première plante. Au fil des soins, ton animal grandit, reçoit des colis et découvre de nouvelles îles. Au bout de 365 journées de soins, tu peux rester avec lui ou accueillir la génération suivante.
 
+<p align="center">
+  <a href="https://pikolife.atomicporpoise64.chatgpt.site"><img src="images/PikoLife.gif" width="420" alt="Piko fait coucou et tourne sur lui-même. Cliquer pour jouer à PikoLife."></a>
+</p>
+
 [Installation](docs/installation.md) · [Guide du jeu](docs/jeu.md) · [Home Assistant et télécommande](docs/domotique.md) · [Documentation technique](docs/technique.md)
 
 ## Jouer sur le Web ou sur Windows
