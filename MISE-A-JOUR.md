@@ -4,15 +4,20 @@
 
 ## Home Assistant installé par Terminal & SSH
 
-Si tu as installé le tableau de bord PikoLife avec la commande automatique, ferme les onglets du jeu puis colle cette ligne dans Terminal & SSH.
+### Mettre à jour le tableau de bord installé par SSH
+
+1. Dans le jeu, ouvre **Menu → Profil → Exporter** et garde le fichier JSON. Ferme les onglets du jeu.
+2. Dans Home Assistant, ouvre **Terminal & SSH**. Colle cette commande sur une seule ligne et appuie sur Entrée.
 
 ```sh
-f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o "$f" && sh "$f"
+curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o /tmp/piko-update.sh && sh /tmp/piko-update.sh
 ```
 
-Le [script](ha/update.sh) reconnaît la V12 officielle, contrôle le SHA-256 du nouveau fichier avant de le remplacer et affiche le dossier de sauvegarde. Il conserve le chemin historique `www/pikolife-v12/`, le tableau de bord, les tuiles, les réglages de la carte et `input_text.pikolife_save`. Aucun redémarrage nécessaire. Recharge avec Ctrl + F5 puis vérifie Menu → Profil → Mises à jour. Si le script refuse un fichier modifié, garde ta copie et vérifie ton installation avant tout remplacement.
+3. Ouvre PikoLife et fais **Ctrl + F5**. Dans **Menu → Profil → Mises à jour**, vérifie que la version est **13.0.0**. Ton animal et ta progression doivent toujours être là.
 
-Si la V13 est déjà sur le disque mais que le profil affiche encore sept boutons, relance la même commande. Elle corrige aussi la référence du jeu dans la carte officielle sans télécharger le HTML à nouveau. Le nom du dossier reste volontairement identique. Dans Chrome, ouvre le tableau de bord, appuie sur F12, puis fais un clic droit sur le bouton d’actualisation et choisis de vider le cache et de forcer l’actualisation. Ferme les outils avec F12. Ne supprime pas les données du site. Vérifie que **Langue** et **Mises à jour** sont visibles dans le profil.
+**Le profil affiche encore les sept boutons de la V12 ?** Relance la commande ci-dessus, même si le terminal indique déjà V13. Elle corrige aussi l’adresse du jeu dans la tuile. Dans Chrome sous Windows, appuie sur **F12**, fais un clic droit sur la flèche d’actualisation, puis choisis **Vider le cache et effectuer une actualisation forcée**. Referme les outils avec **F12**. Inutile de redémarrer Home Assistant ou de réinitialiser ton animal.
+
+Le [script](ha/update.sh) vérifie les empreintes SHA-256 et affiche le dossier de sauvegarde. Il conserve le chemin historique `www/pikolife-v12/`, le tableau de bord, les tuiles et `input_text.pikolife_save`. Ne supprime pas les données du site. Si le script refuse un fichier personnalisé, garde ta copie.
 
 Pour revenir à la V12, utilise la sauvegarde créée lors du passage de V12 à V13 (le dossier dont le nom contient `backup-v12`). Si elle contient `piko-card.js`, restaure-le aussi dans `www/pikolife-v12/`. Ensuite, ferme les vues et recopie depuis le dossier de sauvegarde affiché le fichier `piko.html` dans `www/pikolife-v12/` et `version` dans `pikolife_auto/`. Recharge le navigateur.
 

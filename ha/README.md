@@ -21,6 +21,19 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLif
 4. Si les vérifications passent, réponds **o** pour redémarrer Home Assistant Core maintenant, ou appuie sur Entrée pour reporter le redémarrage. Dans ce dernier cas, lance `ha core restart` plus tard. Le redémarrage interrompt brièvement les automatisations. Il ne redémarre pas la machine entière.
 5. Actualise ton navigateur puis ouvre **PikoLife** dans la barre latérale ou le chemin `/piko-life/jeu`. Sur l’écran d’adoption, le bouton noir importe un ancien fichier JSON.
 
+### Mettre à jour le tableau de bord installé par SSH
+
+1. Dans le jeu, ouvre **Menu → Profil → Exporter** et garde le fichier JSON. Ferme les onglets du jeu.
+2. Dans Home Assistant, ouvre **Terminal & SSH**. Colle cette commande sur une seule ligne et appuie sur Entrée.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o /tmp/piko-update.sh && sh /tmp/piko-update.sh
+```
+
+3. Ouvre PikoLife et fais **Ctrl + F5**. Dans **Menu → Profil → Mises à jour**, vérifie que la version est **13.0.0**. Ton animal et ta progression doivent toujours être là.
+
+**Le profil affiche encore les sept boutons de la V12 ?** Relance la commande ci-dessus, même si le terminal indique déjà V13. Elle corrige aussi l’adresse du jeu dans la tuile. Dans Chrome sous Windows, appuie sur **F12**, fais un clic droit sur la flèche d’actualisation, puis choisis **Vider le cache et effectuer une actualisation forcée**. Referme les outils avec **F12**. Inutile de redémarrer Home Assistant ou de réinitialiser ton animal.
+
 ## Ce que le script change
 
 - Il vérifie la configuration initiale avec `ha core check`, télécharge deux fichiers épinglés à la V13 et contrôle leurs empreintes SHA-256 avant adaptation locale de la carte.

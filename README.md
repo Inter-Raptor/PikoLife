@@ -18,7 +18,29 @@ Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe
 
 **[Mettre à jour une installation existante](MISE-A-JOUR.md)** · [Télécharger le HTML](https://github.com/Inter-Raptor/PikoLife/releases/latest/download/piko.html) · [Carte HACS indépendante](https://github.com/Inter-Raptor/PikoLife-Card)
 
-Choisis un drapeau à l’adoption ou change de langue dans **Menu → Profil → Langue**. Français, anglais, espagnol et allemand sont disponibles. La vérification quotidienne des versions GitHub se règle dans **Profil → Mises à jour**.
+Choisis un drapeau à l’adoption ou utilise le bouton rouge pour parcourir les langues. Tu peux aussi changer de langue en cours de partie sans perdre ta progression. Les soins, les collections, les mini-jeux et les messages sont traduits. Un point rouge sur Menu signale une nouvelle version si la vérification quotidienne est activée.
+
+| Langue | Changer de langue | Vérifier la version |
+|---|---|---|
+| 🇫🇷 Français | Menu → Profil → Langue | Profil → Mises à jour |
+| 🇬🇧 English | Menu → Profile → Language | Profile → Updates |
+| 🇪🇸 Español | Menú → Perfil → Idioma | Perfil → Actualizaciones |
+| 🇩🇪 Deutsch | Menü → Profil → Sprache | Profil → Updates |
+
+### Mettre à jour le tableau de bord installé par SSH
+
+1. Dans le jeu, ouvre **Menu → Profil → Exporter** et garde le fichier JSON. Ferme les onglets du jeu.
+2. Dans Home Assistant, ouvre **Terminal & SSH**. Colle cette commande sur une seule ligne et appuie sur Entrée.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o /tmp/piko-update.sh && sh /tmp/piko-update.sh
+```
+
+3. Ouvre PikoLife et fais **Ctrl + F5**. Dans **Menu → Profil → Mises à jour**, vérifie que la version est **13.0.0**. Ton animal et ta progression doivent toujours être là.
+
+**Le profil affiche encore les sept boutons de la V12 ?** Relance la commande ci-dessus, même si le terminal indique déjà V13. Elle corrige aussi l’adresse du jeu dans la tuile. Dans Chrome sous Windows, appuie sur **F12**, fais un clic droit sur la flèche d’actualisation, puis choisis **Vider le cache et effectuer une actualisation forcée**. Referme les outils avec **F12**. Inutile de redémarrer Home Assistant ou de réinitialiser ton animal.
+
+**Autres installations** · [Windows, Web et HTML](MISE-A-JOUR.md) · [Mise à jour par HACS](https://github.com/Inter-Raptor/PikoLife-Card#installation-avec-hacs)
 
 ## Jouer sur le Web ou sur Windows
 
