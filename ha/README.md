@@ -1,4 +1,4 @@
-**Déjà installé ?** [Mettre à jour depuis la V12](../MISE-A-JOUR.md)
+**Déjà installé ?** [Passer en V13 ou corriger une tuile restée en V12](../MISE-A-JOUR.md)
 
 [Accueil](../README.md) · [Installation manuelle](../docs/domotique.md)
 

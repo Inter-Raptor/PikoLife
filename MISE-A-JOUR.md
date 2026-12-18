@@ -10,9 +10,11 @@ Si tu as installé le tableau de bord PikoLife avec la commande automatique, fer
 f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o "$f" && sh "$f"
 ```
 
-Le [script](ha/update.sh) reconnaît la V12 officielle, contrôle le SHA-256 du nouveau fichier avant de le remplacer et affiche le dossier de sauvegarde. Il conserve le chemin historique `www/pikolife-v12/`, le tableau de bord, les tuiles, la carte JavaScript et `input_text.pikolife_save`. Aucun redémarrage nécessaire. Recharge avec Ctrl + F5 puis vérifie Menu → Profil → Mises à jour. Si le script refuse un fichier modifié, garde ta copie et vérifie ton installation avant tout remplacement.
+Le [script](ha/update.sh) reconnaît la V12 officielle, contrôle le SHA-256 du nouveau fichier avant de le remplacer et affiche le dossier de sauvegarde. Il conserve le chemin historique `www/pikolife-v12/`, le tableau de bord, les tuiles, les réglages de la carte et `input_text.pikolife_save`. Aucun redémarrage nécessaire. Recharge avec Ctrl + F5 puis vérifie Menu → Profil → Mises à jour. Si le script refuse un fichier modifié, garde ta copie et vérifie ton installation avant tout remplacement.
 
-Pour revenir à la V12, ferme les vues et recopie depuis le dossier de sauvegarde affiché le fichier `piko.html` dans `www/pikolife-v12/` et `version` dans `pikolife_auto/`. Recharge le navigateur.
+Si la V13 est déjà sur le disque mais que le profil affiche encore sept boutons, relance la même commande. Elle corrige aussi la référence du jeu dans la carte officielle sans télécharger le HTML à nouveau. Le nom du dossier reste volontairement identique. Dans Chrome, ouvre le tableau de bord, appuie sur F12, puis fais un clic droit sur le bouton d’actualisation et choisis de vider le cache et de forcer l’actualisation. Ferme les outils avec F12. Ne supprime pas les données du site. Vérifie que **Langue** et **Mises à jour** sont visibles dans le profil.
+
+Pour revenir à la V12, utilise la sauvegarde créée lors du passage de V12 à V13 (le dossier dont le nom contient `backup-v12`). Si elle contient `piko-card.js`, restaure-le aussi dans `www/pikolife-v12/`. Ensuite, ferme les vues et recopie depuis le dossier de sauvegarde affiché le fichier `piko.html` dans `www/pikolife-v12/` et `version` dans `pikolife_auto/`. Recharge le navigateur.
 
 Si tu as installé manuellement la carte avec `/local/piko.html`, remplace uniquement le fichier correspondant dans `www/` par [piko.html](https://github.com/Inter-Raptor/PikoLife/releases/latest/download/piko.html). Conserve la même entité de sauvegarde.
 

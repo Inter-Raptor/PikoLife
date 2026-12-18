@@ -51,7 +51,7 @@ trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
 if [ -e "$app" ] || [ -L "$app" ] || [ -e "$web" ] || [ -L "$web" ]; then
   if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v13 ] && [ -f "$web/piko.html" ] && [ -f "$web/piko-card.js" ] && [ -f "$app/dashboard.yaml" ]; then
-    echo "PikoLife V13 est déjà installé. Aucun fichier modifié."
+    echo "PikoLife V13 est déjà installé. Si la tuile affiche la V12, lance ha/update.sh."
     echo "Après redémarrage, ouvre /piko-life/jeu"
     exit 0
   fi
@@ -154,7 +154,7 @@ bae19ab7f5a4edbabbc05b68333a0bf84df15e092dcc7f186516f8ca8d94ffce  piko.html
 44bc42431b6d3d896e2168a3fc60e52a5018cf26e922e2cd27dd9b0331ec4532  piko-card.js
 HASH
 ) || fail "Téléchargement non conforme."
-sed -e "s@state=obj?.state,@state=obj?.state==='unknown'\&\&obj.attributes.max===255\&\&!this.seenSave?'':obj?.state,@" -e "s@let signature=JSON@if(state \&\& state!=='?')this.seenSave=true;let signature=JSON@" -e 's@/local/piko.html@/local/pikolife-v12/piko.html@g' -e "s/'piko-card'/'pikolife-auto-card'/g" -e "s@this.frame.style.maxWidth=shape@this.frame.style.maxWidth=shape==='1:1'?'min(780px, calc(100dvh - 92px))':shape@" "$work/piko-card.js" > "$work/card"
+sed -e "s@state=obj?.state,@state=obj?.state==='unknown'\&\&obj.attributes.max===255\&\&!this.seenSave?'':obj?.state,@" -e "s@let signature=JSON@if(state \&\& state!=='?')this.seenSave=true;let signature=JSON@" -e 's@/local/piko.html?v=12@/local/pikolife-v12/piko.html?v=13.0.0@g' -e "s/'piko-card'/'pikolife-auto-card'/g" -e "s@this.frame.style.maxWidth=shape@this.frame.style.maxWidth=shape==='1:1'?'min(780px, calc(100dvh - 92px))':shape@" "$work/piko-card.js" > "$work/card"
 cat > "$work/base" <<'YAML'
 input_text:
   pikolife_save:
@@ -164,7 +164,7 @@ input_text:
     icon: mdi:content-save
 frontend:
   extra_module_url:
-    - /local/pikolife-v12/piko-card.js?v=12
+    - /local/pikolife-v12/piko-card.js?v=13.0.0
 lovelace:
   dashboards:
     piko-life:

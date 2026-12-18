@@ -19,19 +19,40 @@ old=$(cat "$app/version")
 case "$old" in v12|v13) ;; *) fail "Version inattendue. Aucun changement.";; esac
 target=bae19ab7f5a4edbabbc05b68333a0bf84df15e092dcc7f186516f8ca8d94ffce
 before=$(sha256sum "$web/piko.html" | awk '{print $1}')
-if [ "$before" = "$target" ]; then echo "PikoLife 13.0.0 est déjà installé."; exit 0; fi
-[ "$before" = 30468e7c11977e9035e7f9667cbdae9a166726040421d5c359e55e0e594c19c6 ] || fail "Fichier personnalisé ou version inconnue. Aucun écrasement."
+card_before=$(sha256sum "$web/piko-card.js" | awk '{print $1}')
+card_target=b8ab32199e2bf4412b98eb37c687c6360d6f0afa1c58e51b26e6690eb6d0a3cf
+case "$before" in
+  "$target"|30468e7c11977e9035e7f9667cbdae9a166726040421d5c359e55e0e594c19c6) ;;
+  *) fail "Jeu personnalisé ou inconnu. Aucun écrasement." ;;
+esac
+case "$card_before" in
+  "$card_target"|37b0235e0028ffd59d691c8bbfe01202bc140e829e84f1a3eca94bcd8510ec81) ;;
+  *) fail "Carte personnalisée ou inconnue. Aucun écrasement." ;;
+esac
+if [ "$before" = "$target" ] && [ "$card_before" = "$card_target" ] && [ "$old" = v13 ]; then
+  echo "PikoLife 13.0.0 et sa carte sont déjà à jour."
+  exit 0
+fi
 work=$(mktemp -d ./.piko-upgrade.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
-curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 100 https://raw.githubusercontent.com/Inter-Raptor/PikoLife/v13.0.0/piko.html -o "$work/piko.html"
-echo "$target  $work/piko.html" | sha256sum -c - || fail "Téléchargement invalide."
-backup=$(mktemp -d ./pikolife-backup-v12.XXXXXX)
-cp -p "$web/piko.html" "$app/version" "$backup/"
-echo "Sauvegarde des fichiers dans $root/$backup"
+if [ "$before" != "$target" ]; then
+  curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 100 https://raw.githubusercontent.com/Inter-Raptor/PikoLife/v13.0.0/piko.html -o "$work/piko.html"
+  echo "$target  $work/piko.html" | sha256sum -c - || fail "Téléchargement invalide."
+  chmod 644 "$work/piko.html"
+fi
+sed 's/piko\.html?v=12\&format=/piko.html?v=13.0.0\&format=/' "$web/piko-card.js" > "$work/piko-card.js"
+echo "$card_target  $work/piko-card.js" | sha256sum -c - || fail "Carte incompatible."
+chmod 644 "$work/piko-card.js"
 printf 'v13\n' > "$work/version"
-chmod 644 "$work/piko.html"
+backup=$(mktemp -d "./pikolife-backup-$old.XXXXXX")
+cp -p "$web/piko.html" "$web/piko-card.js" "$app/version" "$backup/"
+echo "Sauvegarde des fichiers dans $root/$backup"
 echo "$before  $web/piko.html" | sha256sum -c - || fail "Modification simultanée."
-mv "$work/piko.html" "$web/piko.html"
-mv "$work/version" "$app/version" || { cp -p "$backup/piko.html" "$web/piko.html"; fail "Restauration V12."; }
-echo "PikoLife 13.0.0 installé. Actualise le tableau de bord avec Ctrl + F5."
+echo "$card_before  $web/piko-card.js" | sha256sum -c - || fail "Modification simultanée."
+if [ -f "$work/piko.html" ]; then mv "$work/piko.html" "$web/piko.html"; fi
+if ! mv "$work/piko-card.js" "$web/piko-card.js" || ! mv "$work/version" "$app/version"; then
+  cp -p "$backup/piko.html" "$backup/piko-card.js" "$web/"
+  fail "Mise à jour interrompue. Fichiers précédents restaurés."
+fi
+echo "PikoLife 13.0.0 et carte à jour. Recharge le tableau de bord sans cache."
