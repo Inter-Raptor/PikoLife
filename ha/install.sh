@@ -1,5 +1,5 @@
 #!/bin/sh
-# PikoLife V12 | Home Assistant OS | Terminal & SSH
+# PikoLife V13 | Home Assistant OS | Terminal & SSH
 set -eu
 umask 077
 fail(){ printf 'PikoLife — %s\n' "$*" >&2; exit 1; }
@@ -50,10 +50,13 @@ cleanup(){
 trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
 if [ -e "$app" ] || [ -L "$app" ] || [ -e "$web" ] || [ -L "$web" ]; then
-  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v12 ] && [ -f "$web/piko.html" ] && [ -f "$web/piko-card.js" ] && [ -f "$app/dashboard.yaml" ]; then
-    echo "PikoLife V12 est déjà installé. Aucun fichier modifié."
+  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v13 ] && [ -f "$web/piko.html" ] && [ -f "$web/piko-card.js" ] && [ -f "$app/dashboard.yaml" ]; then
+    echo "PikoLife V13 est déjà installé. Aucun fichier modifié."
     echo "Après redémarrage, ouvre /piko-life/jeu"
     exit 0
+  fi
+  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v12 ]; then
+    fail "V12 détectée. Utilise ha/update.sh pour la mise à jour."
   fi
   fail "Un dossier cible existe déjà. Aucun écrasement."
 fi
@@ -141,13 +144,13 @@ else
 fi
 echo "Vérification de la configuration actuelle…"
 ha core check || fail "Corrige d’abord la configuration existante."
-base=https://raw.githubusercontent.com/Inter-Raptor/PikoLife/350e4db19b8dd9ae43a5e21d505ded63780d7ab2
-echo "Téléchargement de PikoLife V12…"
+base=https://raw.githubusercontent.com/Inter-Raptor/PikoLife/v13.0.0
+echo "Téléchargement de PikoLife V13…"
 for file in piko.html piko-card.js; do
   curl -fsSL --proto '=https' --proto-redir '=https' --max-time 90 --retry 2 "$base/$file" -o "$work/$file"
 done
 (cd "$work"; sha256sum -c - <<'HASH'
-30468e7c11977e9035e7f9667cbdae9a166726040421d5c359e55e0e594c19c6  piko.html
+bae19ab7f5a4edbabbc05b68333a0bf84df15e092dcc7f186516f8ca8d94ffce  piko.html
 44bc42431b6d3d896e2168a3fc60e52a5018cf26e922e2cd27dd9b0331ec4532  piko-card.js
 HASH
 ) || fail "Téléchargement non conforme."
@@ -214,7 +217,7 @@ if [ "$edit" = 1 ]; then
 fi
 echo "Vérification avec PikoLife…"
 ha core check || fail "Configuration refusée."
-echo v12 > "$app/version"
+echo v13 > "$app/version"
 doneok=1
 echo "Installation terminée. Après redémarrage, actualise le navigateur puis ouvre PikoLife dans la barre latérale (/piko-life/jeu)."
 echo "Le redémarrage de Home Assistant interrompt brièvement les automatisations."

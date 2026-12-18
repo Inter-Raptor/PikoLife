@@ -1,0 +1,45 @@
+name: PikoLife release
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  widget:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the distributed Windows widget
+        shell: pwsh
+        run: |
+          Expand-Archive windows/PikoLife-Widget-Windows-v13.zip -DestinationPath unpack
+          Set-Location unpack/Widget
+          if ((Get-FileHash piko.html).Hash -ne (Get-FileHash ../../piko.html).Hash) { throw 'Wrong game' }
+          Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg' -OutFile sdk.zip
+          Expand-Archive sdk.zip -DestinationPath sdk
+          & "$env:SystemRoot/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:PikoLife.ico /out:PikoLife.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll Widget.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
+  publish:
+    needs: widget
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c piko.html.sha256
+          sh -n ha/install.sh
+          sh -n ha/update.sh
+          tag=$(cat VERSION)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release create "$tag" --target "$GITHUB_SHA" --title "PikoLife $tag" --notes-file CHANGELOG.md piko.html piko.html.sha256 windows/PikoLife-Widget-Windows-v13.zip

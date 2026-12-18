@@ -1,3 +1,5 @@
+**Déjà installé ?** [Mettre à jour depuis la V12](../MISE-A-JOUR.md)
+
 [Accueil](../README.md) · [Installation manuelle](../docs/domotique.md)
 
 # Une commande pour Home Assistant OS
@@ -21,7 +23,7 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLif
 
 ## Ce que le script change
 
-- Il vérifie la configuration initiale avec `ha core check`, télécharge deux fichiers épinglés à la V12 et contrôle leurs empreintes SHA-256 avant adaptation locale de la carte.
+- Il vérifie la configuration initiale avec `ha core check`, télécharge deux fichiers épinglés à la V13 et contrôle leurs empreintes SHA-256 avant adaptation locale de la carte.
 - Il conserve une copie privée de `configuration.yaml` dans `pikolife-backup-…/configuration.yaml.bak`. Le fichier voisin `package-path.txt` donne le chemin du package. Ce dossier peut contenir des informations sensibles. Ne le partage pas.
 - Il place les fichiers Web dans `www/pikolife-v12/` et la vue dans `pikolife_auto/dashboard.yaml`, sous le dossier de configuration. Le package déclare la sauvegarde, le module frontal chargé par Home Assistant et le tableau de bord. Le jeu est chargé seulement à l’ouverture de la carte.
 - Si les packages sont déjà chargés par `!include_dir_named` ou `!include_dir_merge_named`, il dépose `pikolife_auto.yaml` dans le dossier correspondant. Sinon il ajoute la référence au package dans `configuration.yaml` pour les configurations classiques en blocs. Il s’arrête devant les formes non reconnues, notamment `homeassistant: !include ...`. Utilise alors le guide manuel.
@@ -33,3 +35,4 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLif
 Le contrôle de configuration ne garantit pas le rendu du navigateur. Vérifie que la carte charge, adopte un animal, puis rouvre la vue pour contrôler la sauvegarde. En cas de problème, vérifie les journaux de Home Assistant et les noms des fichiers, puis recharge le navigateur sans cache.
 
 Pour garder la partie, distingue bien le [retrait d’une carte, le masquage du raccourci et la désinstallation complète](../README.md#retirer-pikolife).
+

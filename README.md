@@ -2,7 +2,7 @@
 
 # PikoLife · Les douze îles
 
-**[🎮 Jouer en ligne](https://pikolife.atomicporpoise64.chatgpt.site) · [🪟 Télécharger le widget Windows](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip) · [🏠 Installer sur Home Assistant](#home-assistant-os)**
+**[🎮 Jouer en ligne](https://pikolife.atomicporpoise64.chatgpt.site) · [🪟 Télécharger le widget Windows](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v13.zip) · [🏠 Installer sur Home Assistant](#home-assistant-os)**
 
 **Un animal en 3D à retrouver chaque jour sur le Web, sur le Bureau Windows ou dans Home Assistant.**
 
@@ -14,11 +14,17 @@ Choisis un dinosaure, un chaton ou un capybara. Donne-lui un prénom et installe
 
 [Installation](docs/installation.md) · [Guide du jeu](docs/jeu.md) · [Home Assistant et télécommande](docs/domotique.md) · [Documentation technique](docs/technique.md)
 
+## Nouveautés de la V13
+
+**[Mettre à jour une installation existante](MISE-A-JOUR.md)** · [Télécharger le HTML](https://github.com/Inter-Raptor/PikoLife/releases/latest/download/piko.html) · [Carte HACS indépendante](https://github.com/Inter-Raptor/PikoLife-Card)
+
+Choisis un drapeau à l’adoption ou change de langue dans **Menu → Profil → Langue**. Français, anglais, espagnol et allemand sont disponibles. La vérification quotidienne des versions GitHub se règle dans **Profil → Mises à jour**.
+
 ## Jouer sur le Web ou sur Windows
 
 **[Jouer dans le navigateur](https://pikolife.atomicporpoise64.chatgpt.site)** sur ordinateur, tablette ou téléphone. Aucune installation nécessaire. Si WebGL ne démarre pas, le jeu utilise automatiquement un rendu logiciel.
 
-**[Télécharger le widget Windows V12](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip)** pour Windows 10 et 11 x64. Choisis **Extraire tout**, ouvre **Widget** puis double-clique sur **Installer.cmd**. Internet est nécessaire à l’installation. Le raccourci **PikoLife Widget** permet ensuite de jouer hors ligne.
+**[Télécharger le widget Windows V13](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v13.zip)** pour Windows 10 et 11 x64. Choisis **Extraire tout**, ouvre **Widget** puis double-clique sur **Installer.cmd**. Internet est nécessaire à l’installation. Le raccourci **PikoLife Widget** permet ensuite de jouer hors ligne.
 
 Déplace la fenêtre par son titre, règle sa taille avec **− / +** et clique sur le losange pour la garder au premier plan. Le trait la masque près de l’horloge. [Installation, démarrage automatique et retrait](docs/installation.md#widget-windows) · [Code du widget](windows/)
 
@@ -163,7 +169,7 @@ Le matin, le bouton rouge sert le repas et donne à boire. Si la faim ou la soif
 |---|---|---|
 | Navigateur, PC ou tablette | [piko.html](piko.html) après téléchargement | Navigateur et origine du jeu |
 | Web | [Jouer en ligne](https://pikolife.atomicporpoise64.chatgpt.site) | Navigateur et appareil utilisés |
-| Widget Windows | [Installer le widget](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v12.zip) | Profil local du widget |
+| Widget Windows | [Installer le widget](https://github.com/Inter-Raptor/PikoLife/raw/refs/heads/main/windows/PikoLife-Widget-Windows-v13.zip) | Profil local du widget |
 | Lanceur Edge | [Piko-Windows.cmd](Piko-Windows.cmd) à côté du jeu | Profil du navigateur utilisé |
 | Carte Home Assistant | [Guide pas à pas](docs/domotique.md) | Entrée Texte partagée |
 | Télécommande à cinq boutons | [Exemple MQTT](telecommande-mqtt.yaml) | Pilote la carte réceptrice |
@@ -188,3 +194,4 @@ Après extraction, ouvre **index.html** pour parcourir la présentation interact
 Le [guide technique](docs/technique.md) décrit les fonctions du fichier autonome, la structure des sauvegardes et les messages entre la carte et le jeu. Les [données de progression](donnees/) sont également disponibles en CSV.
 
 Version 12 en français. Le moteur Three.js r160 et sa notice MIT sont intégrés dans le fichier du jeu. Les captures et les portraits proviennent de cette version.
+
