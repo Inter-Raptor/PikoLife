@@ -16,13 +16,20 @@ jobs:
       - name: Compile the distributed Windows widget
         shell: pwsh
         run: |
-          Expand-Archive windows/PikoLife-Widget-Windows-v13.zip -DestinationPath unpack
+          Expand-Archive windows/PikoLife-Widget-Windows-v14.zip -DestinationPath unpack
           Set-Location unpack/Widget
           if ((Get-FileHash piko.html).Hash -ne (Get-FileHash ../../piko.html).Hash) { throw 'Wrong game' }
           Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg' -OutFile sdk.zip
           Expand-Archive sdk.zip -DestinationPath sdk
           & "$env:SystemRoot/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:PikoLife.ico /out:PikoLife.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll Widget.cs
           if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
+          Set-Location ../..
+          Expand-Archive windows/Puiko-Plus-Windows-v14.zip -DestinationPath plus
+          if ((Get-FileHash plus/Widget/piko.html).Hash -ne (Get-FileHash Puiko-Plus.html).Hash) { throw 'Wrong Plus game' }
+          Copy-Item unpack/Widget/sdk plus/Widget/sdk -Recurse
+          Set-Location plus/Widget
+          & "$env:SystemRoot/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:PikoLife.ico /out:PikoLife.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.Core.dll /r:sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll Widget.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Plus compilation failed' }
   publish:
     needs: widget
     if: github.ref == 'refs/heads/main'
@@ -33,6 +40,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Verify and publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,4 +52,8 @@ jobs:
           sh -n ha/update.sh
           tag=$(cat VERSION)
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh release create "$tag" --target "$GITHUB_SHA" --title "PikoLife $tag" --notes-file CHANGELOG.md piko.html piko.html.sha256 windows/PikoLife-Widget-Windows-v13.zip
+          node puiko/serveur/test.mjs
+          cmp piko.html puiko/web/Puiko-Classique.html
+          cmp Puiko-Plus.html puiko/web/Puiko-Plus.html
+          cp piko.html Puiko-Classique.html
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Puiko Classic et Puiko+ $tag" --notes-file puiko/NOUVEAUTES.md piko.html piko.html.sha256 Puiko-Classique.html Puiko-Plus.html Puiko-Famille-14.0.0.zip windows/PikoLife-Widget-Windows-v14.zip windows/Puiko-Plus-Windows-v14.zip

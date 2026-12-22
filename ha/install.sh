@@ -1,5 +1,5 @@
 #!/bin/sh
-# PikoLife V13 | Home Assistant OS | Terminal & SSH
+# PikoLife V14 | Home Assistant OS | Terminal & SSH
 set -eu
 umask 077
 fail(){ printf 'PikoLife — %s\n' "$*" >&2; exit 1; }
@@ -50,13 +50,13 @@ cleanup(){
 trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
 if [ -e "$app" ] || [ -L "$app" ] || [ -e "$web" ] || [ -L "$web" ]; then
-  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v13 ] && [ -f "$web/piko.html" ] && [ -f "$web/piko-card.js" ] && [ -f "$app/dashboard.yaml" ]; then
-    echo "PikoLife V13 est déjà installé. Si la tuile affiche la V12, lance ha/update.sh."
+  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v14 ] && [ -f "$web/piko.html" ] && [ -f "$web/piko-card.js" ] && [ -f "$app/dashboard.yaml" ]; then
+    echo "PikoLife V14 est déjà installé. Si la tuile affiche la V12, lance ha/update.sh."
     echo "Après redémarrage, ouvre /piko-life/jeu"
     exit 0
   fi
-  if [ -f "$app/version" ] && [ "$(cat "$app/version")" = v12 ]; then
-    fail "V12 détectée. Utilise ha/update.sh pour la mise à jour."
+  if [ -f "$app/version" ] && grep -Eq "^v1[23]$" "$app/version"; then
+    fail "Ancienne version détectée. Utilise ha/update.sh pour la mise à jour."
   fi
   fail "Un dossier cible existe déjà. Aucun écrasement."
 fi
@@ -144,17 +144,17 @@ else
 fi
 echo "Vérification de la configuration actuelle…"
 ha core check || fail "Corrige d’abord la configuration existante."
-base=https://raw.githubusercontent.com/Inter-Raptor/PikoLife/v13.0.0
-echo "Téléchargement de PikoLife V13…"
+base=https://raw.githubusercontent.com/Inter-Raptor/PikoLife/v14.0.0
+echo "Téléchargement de PikoLife V14…"
 for file in piko.html piko-card.js; do
   curl -fsSL --proto '=https' --proto-redir '=https' --max-time 90 --retry 2 "$base/$file" -o "$work/$file"
 done
 (cd "$work"; sha256sum -c - <<'HASH'
-bae19ab7f5a4edbabbc05b68333a0bf84df15e092dcc7f186516f8ca8d94ffce  piko.html
+fd6829d324adb0470af37ea87d2b21cc41b8a7d0fd5f8dfa973c1260f0ed588e  piko.html
 44bc42431b6d3d896e2168a3fc60e52a5018cf26e922e2cd27dd9b0331ec4532  piko-card.js
 HASH
 ) || fail "Téléchargement non conforme."
-sed -e "s@state=obj?.state,@state=obj?.state==='unknown'\&\&obj.attributes.max===255\&\&!this.seenSave?'':obj?.state,@" -e "s@let signature=JSON@if(state \&\& state!=='?')this.seenSave=true;let signature=JSON@" -e 's@/local/piko.html?v=12@/local/pikolife-v12/piko.html?v=13.0.0@g' -e "s/'piko-card'/'pikolife-auto-card'/g" -e "s@this.frame.style.maxWidth=shape@this.frame.style.maxWidth=shape==='1:1'?'min(780px, calc(100dvh - 92px))':shape@" "$work/piko-card.js" > "$work/card"
+sed -e "s@state=obj?.state,@state=obj?.state==='unknown'\&\&obj.attributes.max===255\&\&!this.seenSave?'':obj?.state,@" -e "s@let signature=JSON@if(state \&\& state!=='?')this.seenSave=true;let signature=JSON@" -e 's@/local/piko.html?v=12@/local/pikolife-v12/piko.html?v=14.0.0@g' -e "s/'piko-card'/'pikolife-auto-card'/g" -e "s@this.frame.style.maxWidth=shape@this.frame.style.maxWidth=shape==='1:1'?'min(780px, calc(100dvh - 92px))':shape@" "$work/piko-card.js" > "$work/card"
 cat > "$work/base" <<'YAML'
 input_text:
   pikolife_save:
@@ -164,7 +164,7 @@ input_text:
     icon: mdi:content-save
 frontend:
   extra_module_url:
-    - /local/pikolife-v12/piko-card.js?v=13.0.0
+    - /local/pikolife-v12/piko-card.js?v=14.0.0
 lovelace:
   dashboards:
     piko-life:
@@ -217,7 +217,7 @@ if [ "$edit" = 1 ]; then
 fi
 echo "Vérification avec PikoLife…"
 ha core check || fail "Configuration refusée."
-echo v13 > "$app/version"
+echo v14 > "$app/version"
 doneok=1
 echo "Installation terminée. Après redémarrage, actualise le navigateur puis ouvre PikoLife dans la barre latérale (/piko-life/jeu)."
 echo "Le redémarrage de Home Assistant interrompt brièvement les automatisations."

@@ -1,0 +1,1 @@
+{"domain":"puiko","name":"Puiko Famille","version":"1.0.0","documentation":"https://github.com/Inter-Raptor/PikoLife","codeowners":[],"dependencies":["websocket_api"],"iot_class":"local_push"}

@@ -1,4 +1,4 @@
-**Déjà installé ?** [Passer en V13 ou corriger une tuile restée en V12](../MISE-A-JOUR.md)
+**Déjà installé ?** [Passer en V14 ou corriger une tuile restée en V12](../MISE-A-JOUR.md)
 
 [Accueil](../README.md) · [Installation manuelle](../docs/domotique.md)
 
@@ -30,13 +30,13 @@ f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLif
 curl -fsSL https://raw.githubusercontent.com/Inter-Raptor/PikoLife/main/ha/update.sh -o /tmp/piko-update.sh && sh /tmp/piko-update.sh
 ```
 
-3. Ouvre PikoLife et fais **Ctrl + F5**. Dans **Menu → Profil → Mises à jour**, vérifie que la version est **13.0.0**. Ton animal et ta progression doivent toujours être là.
+3. Ouvre PikoLife et fais **Ctrl + F5**. Dans **Mes animaux → Mises à jour**, vérifie que la version est **14.0.0**. Ton animal et ta progression doivent toujours être là.
 
-**Le profil affiche encore les sept boutons de la V12 ?** Relance la commande ci-dessus, même si le terminal indique déjà V13. Elle corrige aussi l’adresse du jeu dans la tuile. Dans Chrome sous Windows, appuie sur **F12**, fais un clic droit sur la flèche d’actualisation, puis choisis **Vider le cache et effectuer une actualisation forcée**. Referme les outils avec **F12**. Inutile de redémarrer Home Assistant ou de réinitialiser ton animal.
+**Le profil affiche encore les sept boutons de la V12 ?** Relance la commande ci-dessus, même si le terminal indique déjà V14. Elle corrige aussi l’adresse du jeu dans la tuile. Dans Chrome sous Windows, appuie sur **F12**, fais un clic droit sur la flèche d’actualisation, puis choisis **Vider le cache et effectuer une actualisation forcée**. Referme les outils avec **F12**. Inutile de redémarrer Home Assistant ou de réinitialiser ton animal.
 
 ## Ce que le script change
 
-- Il vérifie la configuration initiale avec `ha core check`, télécharge deux fichiers épinglés à la V13 et contrôle leurs empreintes SHA-256 avant adaptation locale de la carte.
+- Il vérifie la configuration initiale avec `ha core check`, télécharge deux fichiers épinglés à la V14 et contrôle leurs empreintes SHA-256 avant adaptation locale de la carte.
 - Il conserve une copie privée de `configuration.yaml` dans `pikolife-backup-…/configuration.yaml.bak`. Le fichier voisin `package-path.txt` donne le chemin du package. Ce dossier peut contenir des informations sensibles. Ne le partage pas.
 - Il place les fichiers Web dans `www/pikolife-v12/` et la vue dans `pikolife_auto/dashboard.yaml`, sous le dossier de configuration. Le package déclare la sauvegarde, le module frontal chargé par Home Assistant et le tableau de bord. Le jeu est chargé seulement à l’ouverture de la carte.
 - Si les packages sont déjà chargés par `!include_dir_named` ou `!include_dir_merge_named`, il dépose `pikolife_auto.yaml` dans le dossier correspondant. Sinon il ajoute la référence au package dans `configuration.yaml` pour les configurations classiques en blocs. Il s’arrête devant les formes non reconnues, notamment `homeassistant: !include ...`. Utilise alors le guide manuel.
